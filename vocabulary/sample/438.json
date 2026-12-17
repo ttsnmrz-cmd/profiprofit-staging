@@ -1,1 +1,42 @@
-{"bank": [{"id": "sample-bank-0", "word": "bank", "pos": "noun", "ipa": "", "definition": "A business that holds money for customers.", "context": "", "kind": "definition", "translations": {"ru": ["\u0431\u0430\u043d\u043a"], "pl": ["bank"]}, "levels": []}, {"id": "sample-bank-1", "word": "bank", "pos": "noun", "ipa": "", "definition": "The land along a river.", "context": "", "kind": "definition", "translations": {"ru": ["\u0431\u0435\u0440\u0435\u0433"], "pl": ["brzeg"]}, "levels": []}]}
+{
+  "bank": [
+    {
+      "id": "sample-bank-0",
+      "word": "bank",
+      "pos": "noun",
+      "ipa": "",
+      "definition": "A place where people keep or borrow money.",
+      "context": "",
+      "kind": "definition",
+      "translations": {
+        "ru": [
+          "банк"
+        ],
+        "pl": [
+          "bank"
+        ]
+      },
+      "levels": [],
+      "example": "I went to the bank to open an account."
+    },
+    {
+      "id": "sample-bank-1",
+      "word": "bank",
+      "pos": "noun",
+      "ipa": "",
+      "definition": "The land along the edge of a river.",
+      "context": "",
+      "kind": "definition",
+      "translations": {
+        "ru": [
+          "берег"
+        ],
+        "pl": [
+          "brzeg"
+        ]
+      },
+      "levels": [],
+      "example": "We sat on the river bank and watched the ducks."
+    }
+  ]
+}
