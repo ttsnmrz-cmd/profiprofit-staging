@@ -14,10 +14,14 @@
         ],
         "pl": [
           "miejsce zamieszkania"
+        ],
+        "en": [
+          "home"
         ]
       },
       "levels": [],
-      "example": "Po pracy wracam do domu."
+      "example": "Po pracy wracam do domu.",
+      "learningLanguage": "pl"
     },
     {
       "id": "sample-domu-1",
@@ -33,10 +37,14 @@
         ],
         "pl": [
           "budynek mieszkalny"
+        ],
+        "en": [
+          "house"
         ]
       },
       "levels": [],
-      "example": "Dach tego domu jest czerwony."
+      "example": "Dach tego domu jest czerwony.",
+      "learningLanguage": "pl"
     }
   ]
 }

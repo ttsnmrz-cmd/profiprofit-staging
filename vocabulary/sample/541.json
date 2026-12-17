@@ -14,10 +14,14 @@
         ],
         "pl": [
           "receptura"
+        ],
+        "en": [
+          "recipe"
         ]
       },
       "levels": [],
-      "example": "Babcia dała mi przepis na szarlotkę."
+      "example": "Babcia dała mi przepis na szarlotkę.",
+      "learningLanguage": "pl"
     },
     {
       "id": "sample-przepis-1",
@@ -33,10 +37,15 @@
         ],
         "pl": [
           "reguła"
+        ],
+        "en": [
+          "rule",
+          "regulation"
         ]
       },
       "levels": [],
-      "example": "Ten przepis zabrania parkowania na chodniku."
+      "example": "Ten przepis zabrania parkowania na chodniku.",
+      "learningLanguage": "pl"
     }
   ]
 }

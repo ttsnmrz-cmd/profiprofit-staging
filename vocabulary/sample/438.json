@@ -17,7 +17,8 @@
         ]
       },
       "levels": [],
-      "example": "I went to the bank to open an account."
+      "example": "I went to the bank to open an account.",
+      "learningLanguage": "en"
     },
     {
       "id": "sample-bank-1",
@@ -36,7 +37,8 @@
         ]
       },
       "levels": [],
-      "example": "We sat on the river bank and watched the ducks."
+      "example": "We sat on the river bank and watched the ducks.",
+      "learningLanguage": "en"
     }
   ]
 }
