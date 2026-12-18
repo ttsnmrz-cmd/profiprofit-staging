@@ -346,5 +346,17 @@ document.addEventListener('pointerdown',function(e){
  try{input.checked=localStorage.getItem(key)!=='0';}catch{}
  input.addEventListener('change',()=>{try{localStorage.setItem(key,input.checked?'1':'0');}catch{input.checked=true;}});
 })();
+</script><script>
+// Staging only. Open the existing signup dialog for a manual browser check.
+window.addEventListener('load',()=>{
+ if(location.hash!=='#register'||location.origin!=='https://ttsnmrz-cmd.github.io'||
+    location.pathname!=='/profiprofit-staging/vocabulary/image-gap-fill/'||
+    supabaseClient.supabaseUrl!=='https://ffwhgvhdrsbyqcxtwris.supabase.co')return;
+ history.replaceState(history.state,'',location.pathname+location.search);
+ const dialog=document.getElementById('lp-auth-dialog');
+ if(!dialog.open)dialog.showModal();
+ showAuthMode('register');
+ document.getElementById('teacher-register-email').focus();
+},{once:true});
 </script></body></html>
 
