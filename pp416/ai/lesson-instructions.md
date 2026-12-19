@@ -55,7 +55,7 @@ START-HERE.md, TEACHING-RULES.md, EXERCISE-REFERENCE.md, exchange-v1.ai.schema.j
 | Image Gap Fill | text | image_gap | то же; imageGapMode="type" |
 | Media / YouTube | video | — | items=[], mediaRequests audio/video target media или реальный mediaLinks/externalMedia |
 | Vocabulary List | text | vocabulary_list | items=[], vocabularyWords [{word,ipa,translation}] |
-| Game / Bingo | text | game | items=[], game={kind:bingo,pairs,size,mode,goal,listenOnly,lives?} |
+| Game | text | game | items=[], game={kind:bingo,pairs,size,mode,goal,listenOnly,lives?} |
 
 ## Общие поля
 Каждый блок: id, stage, title, type, instructions="", content, items, objectives, role (presentation/practice/assessment), scope (lesson/homework/reserve), minutes. Неприменимые поля опускай. Никаких данных владельца, ученика, прогресса, publication, typeConversionBackups, storagePath, подписанных ссылок, токенов, Base64.
@@ -2321,4 +2321,4 @@ Reserve требует трёх полей одновременно; не исп
 }
 ```
 
-<!-- generation-contract b5c06d7b5e8f8a28c59ce7125e48ed3b61a2c1cff2d1b601d02e16cc6409a51e -->
+<!-- generation-contract d1b5775d225d572e7b159c58bf1d45551fc9fdb2a24ad6c0204249ecc135b26e -->
