@@ -1,5 +1,6 @@
 {
   "sourceRepository": "ttsnmrz-cmd/tutor-finance",
   "sourceSha": "93ad06f5b4f26a3457c432ca0c0f6184a446ff55",
-  "supabaseProject": "ffwhgvhdrsbyqcxtwris"
+  "supabaseProject": "ffwhgvhdrsbyqcxtwris",
+  "systemHealthSha": "396877110e2420acb563c1b43e3d8ee57be8ccd6"
 }
