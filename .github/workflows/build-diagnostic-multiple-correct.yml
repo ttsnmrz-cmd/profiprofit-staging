@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: ttsnmrz-cmd/tutor-finance
-          ref: d66df30df6b63daa10f9f4e8b4b96a3499da8d3a
+          ref: 505fca826503352e7933bf1e89163bf9391bb39f
           path: source
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -22,7 +22,7 @@ jobs:
       - name: Check and build isolated source
         working-directory: source/classroom-app
         run: |
-          test "$(git rev-parse HEAD)" = "d66df30df6b63daa10f9f4e8b4b96a3499da8d3a"
+          test "$(git rev-parse HEAD)" = "505fca826503352e7933bf1e89163bf9391bb39f"
           pnpm install --frozen-lockfile
           node --test tests/diagnostic-groups.test.mjs tests/diagnostic-exchange.test.mjs tests/diagnostic-sql.test.mjs
           pnpm build
@@ -32,7 +32,7 @@ jobs:
           path: staging
       - name: Prepare only diagnostics assets
         env:
-          SOURCE_SHA: d66df30df6b63daa10f9f4e8b4b96a3499da8d3a
+          SOURCE_SHA: 505fca826503352e7933bf1e89163bf9391bb39f
           PREVIOUS_SOURCE_SHA: 2a3bca39ed336d8d46cae2c9c548121c4501d984
         run: |
           python3 - <<'PY'
@@ -79,5 +79,5 @@ jobs:
           git add -- diagnostics
           test -n "$(git diff --cached --name-only)"
           git diff --cached --stat
-          git commit -m "Stage diagnostic multiple correct d66df30df6b6"
+          git commit -m "Stage diagnostic multiple correct 505fca826503"
           git push origin HEAD:refs/heads/candidate/diagnostics-multiple-correct-20261220
