@@ -70,6 +70,7 @@ jobs:
           SHA: ${{ needs.build.outputs.sha }}
         run: |
           cmp validated/lesson-instructions.md <(unzip -p validated/profiprofit-ai-generation-kit.zip lesson-instructions.md)
+          mkdir -p pp416/ai
           cp validated/{lesson-instructions.md,profiprofit-ai-generation-kit.zip} pp416/ai/
           echo "$SHA" > pp416/ai/source.txt
           git config user.name 'github-actions[bot]'
