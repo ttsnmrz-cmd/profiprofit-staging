@@ -1,0 +1,80 @@
+name: Refresh staging AI kit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+concurrency: ai-kit-staging
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      updated: ${{ steps.source.outputs.updated }}
+      sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pp416/ai
+          persist-credentials: false
+      - id: source
+        run: |
+          sha=$(git ls-remote --exit-code https://github.com/ttsnmrz-cmd/tutor-finance.git refs/heads/feat/ai-kit-staging | cut -f1)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if [ "$sha" != "$(cat pp416/ai/source.txt)" ]; then echo "updated=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.source.outputs.updated == 'yes'
+        with:
+          repository: ttsnmrz-cmd/tutor-finance
+          ref: ${{ steps.source.outputs.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            classroom-app/src
+            docs
+            scripts
+      - uses: actions/setup-node@v4
+        if: steps.source.outputs.updated == 'yes'
+        with:
+          node-version: 24
+      - if: steps.source.outputs.updated == 'yes'
+        working-directory: source
+        run: |
+          python -m pip install 'jsonschema>=4.18,<5'
+          python scripts/build-ai-kit.py ../validated
+      - uses: actions/upload-artifact@v4
+        if: steps.source.outputs.updated == 'yes'
+        with:
+          name: kit
+          path: |
+            validated/lesson-instructions.md
+            validated/profiprofit-ai-generation-kit.zip
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: build
+    if: needs.build.outputs.updated == 'yes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: kit
+          path: validated
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          cmp validated/lesson-instructions.md <(unzip -p validated/profiprofit-ai-generation-kit.zip lesson-instructions.md)
+          cp validated/{lesson-instructions.md,profiprofit-ai-generation-kit.zip} pp416/ai/
+          echo "$SHA" > pp416/ai/source.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add pp416/ai
+          git commit -m "Refresh validated public AI kit from $SHA"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
