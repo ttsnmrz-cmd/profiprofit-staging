@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="pp-source-sha" content="1c279c6515794f251c31c3b37253b78d0bfe9f77"><meta name="referrer" content="no-referrer">
+<head><meta name="pp-source-sha" content="604530993c61c68b8a9a7ea83e04e0be7fd13808"><meta name="referrer" content="no-referrer">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ProfiProfit</title>
 <script>if(new URLSearchParams(location.search).get("ui")==="next")document.documentElement.classList.add("next-ui-preview");</script>
@@ -30,7 +30,7 @@
 #student-public-view .pp-student-layout.sidebar-collapsed.native-layout{grid-template-columns:76px minmax(0,1fr)!important}
 #student-public-view .pp-student-layout>#student-public-content{min-width:0!important;width:100%!important}
 @media(max-width:780px){#student-public-view .pp-student-layout.native-layout{grid-template-columns:76px minmax(0,1fr)!important}}
-</style><link rel="stylesheet" href="/profiprofit-staging/diagnostics/legacy/css/design-system.css?v=44158820ca58bfd9">
+</style><link rel="stylesheet" href="/profiprofit-staging/diagnostics/legacy/css/design-system.css?v=96b10bd7ae5cb9fb">
 <style>
 #pp-mobile-menu,.pp-mobile-profile-entry{display:none}
 @media(max-width:768px){
@@ -300,16 +300,16 @@ html[data-theme="dark"] #lesson-modal .soft-input{border-color:#746b84!important
 <script src="/profiprofit-staging/diagnostics/legacy/js/native-live-notes.js?v=ee3bb26efefe69dd"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/payment-creation.p0-20261214.js?v=09b8aed507beb999"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/lesson-feedback.js?v=68ad11b874df4867"></script>
-<script src="/profiprofit-staging/diagnostics/legacy/js/students.p0-20261214.js?v=9c1ff58d8532db35"></script>
-<script src="/profiprofit-staging/diagnostics/legacy/js/platform-access.js?v=5921923ed353a6f6"></script>
+<script src="/profiprofit-staging/diagnostics/legacy/js/students.p0-20261214.js?v=0455be912d1d1750"></script>
+<script src="/profiprofit-staging/diagnostics/legacy/js/platform-access.js?v=23e14920199deed0"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/content-skeleton.js?v=299d8d0c9d49df64"></script>
-<script src="/profiprofit-staging/diagnostics/legacy/js/app.p0-20261214.js?v=f1141bef48aa922d"></script>
-<link rel="stylesheet" href="/profiprofit-staging/diagnostics/legacy/classroom-assets/classroom.css?v=29d28cd3251c0c54"><script defer src="/profiprofit-staging/diagnostics/legacy/classroom-assets/classroom.p0-20261214.js?v=7e97c1af69710e42" onload="loadIntegratedMaterials()" onerror="classroomAssetsFailed()"></script>
+<script src="/profiprofit-staging/diagnostics/legacy/js/app.p0-20261214.js?v=34d0c7660c612ef9"></script>
+<link rel="stylesheet" href="/profiprofit-staging/diagnostics/legacy/classroom-assets/classroom.css?v=b786986bef9d5d12"><template id="pp-classroom-script"><script src="/profiprofit-staging/diagnostics/legacy/classroom-assets/classroom.p0-20261214.js?v=b6067ef956c8ad40"></script></template>
 <script src="/profiprofit-staging/diagnostics/legacy/js/native-materials.js?v=75640496fbd1df75"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/lessons.js?v=719f7e6d0e60c106"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/calendar.js?v=b035c09c4773457b"></script>
-<script src="/profiprofit-staging/diagnostics/legacy/js/calendar-live-entry.p0-20261214.js?v=8c09f6c0cd928cb5"></script>
-<script src="/profiprofit-staging/diagnostics/legacy/js/i18n.p0-20261214.js?v=c8ba3db69798e9ca"></script>
+<script src="/profiprofit-staging/diagnostics/legacy/js/calendar-live-entry.p0-20261214.js?v=9f1826c5efba7203"></script>
+<script src="/profiprofit-staging/diagnostics/legacy/js/i18n.p0-20261214.js?v=97c8937ba77ec690"></script>
 <!-- pages-trigger: routed-app-fix-20261122 -->
 <script src="/profiprofit-staging/diagnostics/legacy/js/sidebar-toggle.js?v=5e7d6d4befa34e84"></script><script>
 function ppMobileMenu(force,anchor){const layout=document.querySelector('#teacher-app .native-layout'),button=document.getElementById('pp-mobile-menu');if(!layout||!button)return;if(anchor&&document.querySelector('#classroom-materials-root .mb-student-preview [data-builder-menu]')){const r=anchor.getBoundingClientRect();const top=Math.min(r.bottom+6,Math.max(8,innerHeight-190));layout.style.setProperty('--pp-builder-nav-left',Math.max(8,Math.min(r.left,innerWidth-248))+'px');layout.style.setProperty('--pp-builder-nav-top',top+'px');layout.style.setProperty('--pp-builder-nav-height',Math.max(100,innerHeight-top-8)+'px');}const open=typeof force==='boolean'?force:!layout.classList.contains('pp-mobile-open');layout.classList.toggle('pp-mobile-open',open);if(open){document.getElementById('teacher-header')?.classList.remove('pp-mobile-profile');document.getElementById('profile-menu')?.classList.add('hidden');}button.setAttribute('aria-expanded',String(open));document.querySelectorAll('[data-builder-menu]').forEach(el=>el.setAttribute('aria-expanded',String(open)));}

@@ -1,8 +1,5 @@
 {
   "sourceRepository": "ttsnmrz-cmd/tutor-finance",
-  "sourceSha": "1c279c6515794f251c31c3b37253b78d0bfe9f77",
-  "supabaseProject": "ffwhgvhdrsbyqcxtwris",
-  "classroomPatchCommit": "1c279c6515794f251c31c3b37253b78d0bfe9f77",
-  "classroomBundleSha256": "7e97c1af69710e4211f20310c44bd248165d4563b78510573ec225b8442c6530",
-  "classroomCssSha256": "29d28cd3251c0c5457d2df6760504072ca00b76845084b89650cf34cbac6dee0"
+  "sourceSha": "604530993c61c68b8a9a7ea83e04e0be7fd13808",
+  "supabaseProject": "ffwhgvhdrsbyqcxtwris"
 }
