@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="pp-source-sha" content="19861b0cc9d3780e3fde6455dfb946287a1c46b1"><meta name="referrer" content="no-referrer">
+<head><meta name="pp-source-sha" content="9af4bc44cee3ccceb4f212e13ebdbf019b63141a"><meta name="referrer" content="no-referrer">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ProfiProfit</title>
 <script>if(new URLSearchParams(location.search).get("ui")==="next")document.documentElement.classList.add("next-ui-preview");</script>
@@ -253,7 +253,7 @@ html[data-theme="dark"] #lesson-modal .soft-input{border-color:#746b84!important
       <label class="text-sm font-semibold">Имя преподавателя<div class="flex gap-2 mt-1"><input id="teacher-display-name" type="text" maxlength="80" placeholder="Например, Татьяна" class="soft-input min-w-0 flex-1 rounded-xl px-3 py-2" autocomplete="name"><button type="button" onclick="saveTeacherDisplayName()" class="primary-btn rounded-xl px-4 py-2 font-semibold">Сохранить</button></div><span class="block text-xs text-slate-500 font-normal mt-1">Это имя будет отображаться в приветствии на главной странице.</span></label>
       <label class="text-sm font-semibold">Часовой пояс преподавателя<select id="teacher-timezone-select" onchange="setTeacherTimezone(this.value)" class="soft-input mt-1 w-full rounded-xl px-3 py-2"><option value="Europe/Minsk">Минск</option><option value="Europe/Riga">Рига</option><option value="Europe/Warsaw">Варшава</option><option value="Europe/Vilnius">Вильнюс</option><option value="Europe/Berlin">Берлин</option><option value="Europe/London">Лондон</option><option value="America/New_York">Нью-Йорк</option><option value="America/Los_Angeles">Лос-Анджелес</option><option value="UTC">UTC</option></select></label>
       <label class="text-sm font-semibold"><span id="currency-label">Валюта</span><select id="currency-select" onchange="setCurrency(this.value)" class="soft-input mt-1 w-full rounded-xl px-3 py-2"><option value="BYN">BYN</option><option value="RUB">RUB</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="PLN">PLN</option></select><span class="block text-xs text-slate-500 font-normal mt-1">Меняется только обозначение валюты, конвертации сумм нет.</span></label>
-      <label class="text-sm font-semibold">Длительность урока по умолчанию (мин)<input id="teacher-lesson-duration" type="number" min="1" step="1" required value="60" class="soft-input mt-1 w-full rounded-xl px-3 py-2"><span class="block text-xs font-normal text-slate-500 mt-1">Для новых уроков и пакетов для ИИ в этом браузере.</span></label>
+      <label class="text-sm font-semibold">Длительность урока по умолчанию (мин)<input id="teacher-lesson-duration" type="number" min="15" max="90" step="5" required value="60" class="soft-input mt-1 w-full rounded-xl px-3 py-2"><span class="block text-xs font-normal text-slate-500 mt-1">Для новых уроков и пакетов для ИИ в этом браузере.</span></label>
     </div>
   </section>
   <section class="app-card rounded-3xl p-5 md:p-6 space-y-3">
@@ -304,8 +304,8 @@ html[data-theme="dark"] #lesson-modal .soft-input{border-color:#746b84!important
 <script src="/profiprofit-staging/diagnostics/legacy/js/students.p0-20261214.js?v=0455be912d1d1750"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/platform-access.js?v=23e14920199deed0"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/content-skeleton.js?v=299d8d0c9d49df64"></script>
-<script src="/profiprofit-staging/diagnostics/legacy/js/app.p0-20261214.js?v=ff590762d0aa9296"></script>
-<link rel="stylesheet" href="/profiprofit-staging/diagnostics/legacy/classroom-assets/classroom.css?v=b786986bef9d5d12"><template id="pp-classroom-script"><script src="/profiprofit-staging/diagnostics/legacy/classroom-assets/classroom.p0-20261214.js?v=fc8418ef6e75bfb3"></script></template>
+<script src="/profiprofit-staging/diagnostics/legacy/js/app.p0-20261214.js?v=c0ef4bc9f703ad7c"></script>
+<link rel="stylesheet" href="/profiprofit-staging/diagnostics/legacy/classroom-assets/classroom.css?v=b786986bef9d5d12"><template id="pp-classroom-script"><script src="/profiprofit-staging/diagnostics/legacy/classroom-assets/classroom.p0-20261214.js?v=bf45530ec70d9434"></script></template>
 <script src="/profiprofit-staging/diagnostics/legacy/js/native-materials.js?v=75640496fbd1df75"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/lessons.js?v=50a965393a32ab5f"></script>
 <script src="/profiprofit-staging/diagnostics/legacy/js/calendar.js?v=b035c09c4773457b"></script>
