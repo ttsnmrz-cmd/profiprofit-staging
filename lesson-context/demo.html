@@ -10,24 +10,28 @@ textarea,select{font:inherit}small{color:#665480;font-weight:600}
 </style>
 <main><small>ProfiProfit · Демо на тестовых данных</small>
 <h1>Контекст следующего урока</h1>
-<p>В отзыве нажмите «Скопировать контекст для следующего урока». Измените Markdown и нажмите «Скопировать Markdown».</p>
-<p>В первом примере проверено только упражнение Timeline. Второе задание открыли без проверки, резерв не открывали. Во втором примере нет подтверждённых упражнений.</p>
-<button onclick="start(true)">С проверенным упражнением</button>
-<button onclick="start(false)">Без отметок выполнения</button>
+<p>В отзыве укажите, что успели пройти. Нажмите «Скопировать контекст для следующего урока», проверьте текст и нажмите «Скопировать всё».</p>
+<p>Сначала идут результат, заметки и комментарий, затем JSON урока. Для занятия без снимка доступен только текст отзыва с заметками.</p>
+<button onclick="start(true)">Урок со снимком</button>
+<button onclick="start(false)">Урок без снимка</button>
 <p>Данные хранятся только до перезагрузки страницы. <a href="./calendar/">Открыть календарь staging</a></p></main>
-<script src="legacy/js/i18n.js?v=42953c799518513a"></script>
+<script src="legacy/js/i18n.js?v=17078143701d61b0"></script>
 <script>
 const homeworkText=(en,ru)=>window.getLanguage()==='ru'?ru:en;
 const students=[{id:'sample',name:'Демо-ученик'}],lesson={id:1,status:'conducted',date:'2026-12-01',time:'12:00'};
 const studentStats=()=>({ls:[lesson]}),historyDateLabel=v=>v,displayTime=v=>v,historyMaterialTitle=v=>v;
 const renderSharedLessonNotes=(target,data)=>{target.textContent=data.plain};
-let checked=true,saved={outcome:'partially_completed',teacher_feedback:'Повторить вопросы с did.'};
+let hasSnapshot=true,saved={outcome:'partially_completed',teacher_feedback:'Повторить вопросы с did.'};
 const supabaseClient={
  auth:{getUser:async()=>({data:{user:{id:'demo'}}})},
- rpc:async name=>({data:name==='get_lesson_feedback_eligible_ids'?[1]:{title:'Past tense',level:'A2',goal:'Describe yesterday',completed:checked?['Timeline']:[]}}),
+ rpc:async name=>({data:name==='get_lesson_feedback_eligible_ids'?[1]:hasSnapshot?{schemaVersion:1,title:'Past tense',cefr:'A2',grammar:'Past Simple',objectives:[{id:'o1',text:'Describe yesterday'}],stages:[{id:'s1',name:'Practice'}],blocks:[
+ {id:'a',title:'Timeline',scope:'lesson',stage:'s1',type:'text',content:'What did you do yesterday?'},
+ {id:'b',title:'Questions',scope:'lesson',stage:'s1',type:'gaps',content:'Where ____ you go last weekend?'},
+ {id:'c',title:'Extra practice',scope:'reserve',stage:'s1',type:'text',content:'Tell a story about your last holiday.'}
+ ]}:null}),
  from(table){return {select(){return this},eq(){return this},async maybeSingle(){return {data:table==='calendar_live_notes'?{title:'Past tense',plain:'Yesterday I went to the park.\nwent / go'}:saved}},async upsert(row){saved=row;return {}}}}
 };
-function start(value){checked=value;openLessonFeedback(1,'sample',null)}
+function start(value){hasSnapshot=value;openLessonFeedback(1,'sample',null)}
 </script>
-<script src="legacy/js/lesson-feedback.js?v=19926a3580185f66"></script>
+<script src="legacy/js/lesson-feedback.js?v=a0caf5a66f2ad9e0"></script>
 <script>start(true)</script></html>
