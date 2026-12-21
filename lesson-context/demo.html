@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контекст урока · ProfiProfit staging</title>
+<link rel="stylesheet" href="legacy/css/design-system.css">
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#252136;background:#f6f5fb;margin:0}
+main{max-width:38rem;margin:8vh auto;padding:24px}button{font:inherit;cursor:pointer;background:white;border:1px solid #d5cfe3;padding:10px 16px;border-radius:12px;margin:4px 0}
+dialog{--pp-modal-surface:white;--pp-modal-input:#f6f5fb;--text-color:#252136;--pp-shell-border:#dad7e5;background:white;color:#252136;border:none;border-radius:18px;font-size:14px}
+textarea,select{font:inherit}small{color:#665480;font-weight:600}
+</style>
+<main><small>ProfiProfit · Демо на тестовых данных</small>
+<h1>Контекст следующего урока</h1>
+<p>В отзыве нажмите «Скопировать контекст для следующего урока». Измените Markdown и нажмите «Скопировать Markdown».</p>
+<p>В первом примере проверено только упражнение Timeline. Второе задание открыли без проверки, резерв не открывали. Во втором примере нет подтверждённых упражнений.</p>
+<button onclick="start(true)">С проверенным упражнением</button>
+<button onclick="start(false)">Без отметок выполнения</button>
+<p>Данные хранятся только до перезагрузки страницы. <a href="./calendar/">Открыть календарь staging</a></p></main>
+<script src="legacy/js/i18n.js"></script>
+<script>
+const homeworkText=(en,ru)=>window.getLanguage()==='ru'?ru:en;
+const students=[{id:'sample',name:'Демо-ученик'}],lesson={id:1,status:'conducted',date:'2026-12-01',time:'12:00'};
+const studentStats=()=>({ls:[lesson]}),historyDateLabel=v=>v,displayTime=v=>v,historyMaterialTitle=v=>v;
+const renderSharedLessonNotes=(target,data)=>{target.textContent=data.plain};
+let checked=true,saved={outcome:'partially_completed',teacher_feedback:'Повторить вопросы с did.'};
+const supabaseClient={
+ auth:{getUser:async()=>({data:{user:{id:'demo'}}})},
+ rpc:async name=>({data:name==='get_lesson_feedback_eligible_ids'?[1]:{title:'Past tense',level:'A2',goal:'Describe yesterday',completed:checked?['Timeline']:[]}}),
+ from(table){return {select(){return this},eq(){return this},async maybeSingle(){return {data:table==='calendar_live_notes'?{title:'Past tense',plain:'Yesterday I went to the park.\nwent / go'}:saved}},async upsert(row){saved=row;return {}}}}
+};
+function start(value){checked=value;openLessonFeedback(1,'sample',null)}
+</script>
+<script src="legacy/js/lesson-feedback.js?v=6455cb40fda104b5"></script>
+<script>start(true)</script></html>
