@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="connect-src https://ffwhgvhdrsbyqcxtwris.supabase.co wss://ffwhgvhdrsbyqcxtwris.supabase.co; form-action 'none'">
+<title>ProfiProfit · #614 · Staging</title><link rel="stylesheet" href="classroom.css">
+<style>body{margin:0;font:16px system-ui;color:#242342;background:#f8f7ff}header,form{padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}header{background:#e8e4ff}form input,form button{padding:10px;font:inherit}a{color:#4730ab}#lesson{height:calc(100dvh - 70px);overflow:auto}</style>
+<header><strong>STAGING · #614 · 571ec33</strong><a href="?pp614-hints=on">Новый режим</a><a href="?pp614-hints=off">Старый режим</a><button onclick='location.replace(location.pathname+"?pp614-hints="+(localStorage.getItem("pp614-hints")||"off"))'>Открыть заново</button><span id="state"></span></header>
+<form id="login"><select id="role"><option value="teacher">Преподаватель</option><option value="student">Ученик</option></select><input id="email" placeholder="Email преподавателя"><input required type="password" id="secret" placeholder="Пароль или код ученика"><button>Открыть урок</button></form>
+<div id="lesson"></div><script src="supabase.js"></script><script src="classroom.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const db=supabase.createClient('https://ffwhgvhdrsbyqcxtwris.supabase.co','sb_publishable_4NxV05DAjldG2LZ3Qo-sog_9I_Gv0hm',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+const sessionId='a4e63c44-ade9-48d8-8c71-0db4248cca83', studentId='3b56f036-6e72-488c-a5c0-0345765439cc', lessonId=1820554821;
+const params=new URLSearchParams(location.search);
+$('role').value=params.has('student')?'student':'teacher';
+$('role').onchange=()=>{$('email').hidden=$('role').value==='student'};
+$('role').onchange();
+$('login').onsubmit=async e=>{
+ e.preventDefault();
+ const secret=$('secret').value, student=$('role').value==='student';
+ $('secret').value='';
+ try{
+ let status;
+ if(student){
+ const {data,error}=await db.rpc('get_secure_student_lesson_material',{p_access_token:secret,p_calendar_lesson_id:lessonId});
+ if(error||data?.session_id!==sessionId||!data.plan)throw Error();
+ params.set('token',secret);history.replaceState(null,'','?'+params);
+ window.mountProfiProfitStudentLesson($('lesson'),data.plan,db,sessionId,lessonId,data.snapshot_id,studentId,data.status!=='active');
+ status=data.status;
+ }else{
+ const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:secret});
+ if(error||data.user.id!=='409f0c9f-d608-42ca-b242-c4cd415906f9')throw Error();
+ const snap=await db.rpc('get_teacher_live_snapshot',{p_session_id:sessionId});
+ if(snap.error||!snap.data?.id)throw Error();
+ status=snap.data.status;
+ sessionStorage.setItem('profiprofit:pending-live-material',JSON.stringify({sessionId}));
+ window.mountProfiProfitMaterials($('lesson'),data.user.id,db);
+ }
+ $('login').remove();
+ $('state').textContent=status==='completed'?'История · только чтение':'Урок';
+ }catch{$('state').textContent='Не удалось открыть урок'}
+};
+</script></html>
