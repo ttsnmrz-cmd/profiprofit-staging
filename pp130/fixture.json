@@ -1,0 +1,203 @@
+{
+  "schema": "profiprofit-diagnostic",
+  "version": 1,
+  "test": {
+    "title": "PL B1 · Sygnały",
+    "language": "pl",
+    "explanationLanguage": "pl",
+    "catalogId": "audio-demo",
+    "difficultyId": "B1",
+    "topics": [
+      {
+        "id": "listen",
+        "number": "1",
+        "title": "Słuchanie",
+        "rule": "Rozpoznawanie dźwięków",
+        "example": "Dzwonek.",
+        "source": "Demo"
+      }
+    ],
+    "exercises": [
+      {
+        "id": "listenI",
+        "number": "L.I",
+        "prompt": "Posłuchaj nagrania i zaznacz TAK lub NIE.",
+        "topicIds": [
+          "listen"
+        ],
+        "units": [
+          {
+            "id": "answerI0",
+            "number": "1",
+            "kind": "choice",
+            "prompt": "Słychać trzy sygnały.",
+            "options": [
+              {
+                "id": "a",
+                "label": "TAK"
+              },
+              {
+                "id": "b",
+                "label": "NIE"
+              }
+            ],
+            "key": {
+              "accepted": [
+                "a"
+              ],
+              "provenance": "AI-generated",
+              "caseSensitive": true,
+              "ignoreDiacritics": false,
+              "ignorePunctuation": false
+            }
+          },
+          {
+            "id": "answerI1",
+            "number": "2",
+            "kind": "choice",
+            "prompt": "Wszystkie dźwięki są takie same.",
+            "options": [
+              {
+                "id": "a",
+                "label": "TAK"
+              },
+              {
+                "id": "b",
+                "label": "NIE"
+              }
+            ],
+            "key": {
+              "accepted": [
+                "b"
+              ],
+              "provenance": "AI-generated",
+              "caseSensitive": true,
+              "ignoreDiacritics": false,
+              "ignorePunctuation": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "listenII",
+        "number": "L.II",
+        "prompt": "Posłuchaj nagrania i zaznacz TAK lub NIE.",
+        "topicIds": [
+          "listen"
+        ],
+        "units": [
+          {
+            "id": "answerII0",
+            "number": "1",
+            "kind": "choice",
+            "prompt": "Słychać pięć sygnałów.",
+            "options": [
+              {
+                "id": "a",
+                "label": "TAK"
+              },
+              {
+                "id": "b",
+                "label": "NIE"
+              }
+            ],
+            "key": {
+              "accepted": [
+                "a"
+              ],
+              "provenance": "AI-generated",
+              "caseSensitive": true,
+              "ignoreDiacritics": false,
+              "ignorePunctuation": false
+            }
+          },
+          {
+            "id": "answerII1",
+            "number": "2",
+            "kind": "choice",
+            "prompt": "Pierwszy dźwięk jest najwyższy.",
+            "options": [
+              {
+                "id": "a",
+                "label": "TAK"
+              },
+              {
+                "id": "b",
+                "label": "NIE"
+              }
+            ],
+            "key": {
+              "accepted": [
+                "b"
+              ],
+              "provenance": "AI-generated",
+              "caseSensitive": true,
+              "ignoreDiacritics": false,
+              "ignorePunctuation": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "listenIII",
+        "number": "L.III",
+        "prompt": "Zaznacz TAK lub NIE. To zadanie nie wymaga nagrania.",
+        "topicIds": [
+          "listen"
+        ],
+        "units": [
+          {
+            "id": "answerIII0",
+            "number": "1",
+            "kind": "choice",
+            "prompt": "Słowo „cisza” ma trzy sylaby.",
+            "options": [
+              {
+                "id": "a",
+                "label": "TAK"
+              },
+              {
+                "id": "b",
+                "label": "NIE"
+              }
+            ],
+            "key": {
+              "accepted": [
+                "b"
+              ],
+              "provenance": "AI-generated",
+              "caseSensitive": true,
+              "ignoreDiacritics": false,
+              "ignorePunctuation": false
+            }
+          },
+          {
+            "id": "answerIII1",
+            "number": "2",
+            "kind": "choice",
+            "prompt": "Słowo „dom” ma dwie sylaby.",
+            "options": [
+              {
+                "id": "a",
+                "label": "TAK"
+              },
+              {
+                "id": "b",
+                "label": "NIE"
+              }
+            ],
+            "key": {
+              "accepted": [
+                "b"
+              ],
+              "provenance": "AI-generated",
+              "caseSensitive": true,
+              "ignoreDiacritics": false,
+              "ignorePunctuation": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
