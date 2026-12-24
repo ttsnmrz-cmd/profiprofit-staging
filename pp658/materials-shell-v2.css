@@ -1,0 +1,16 @@
+/* Isolated preview only: restore the Materials shell palettes from the previous QA build.
+   An explicit application theme owns both the token palette and native control scheme. */
+:root[data-theme=light] {color-scheme:light}
+:root[data-theme=dark] {color-scheme:dark}
+body.local-materials-preview {
+ --page:#f4f5f7; --card:#fff; --ink:#1f242d; --muted:#6b7280;
+ --purple:#4e2a84; --soft:#f0f1f4; --line:#e0e3e9; --gold:#d99b26;
+ --text-color:var(--ink); --text-secondary:var(--muted); --primary-color:var(--purple);
+ --bg-color:var(--page); --card-bg:var(--card); --border-color:var(--line);
+ background:var(--page); color:var(--ink);
+}
+:root[data-theme=dark] body.local-materials-preview {
+ --page:#201e2a; --card:#292634; --ink:#f0edf7; --muted:#c0b7d0;
+ --purple:#c1a0ef; --soft:#3b304d; --line:#494057;
+ color-scheme:dark;
+}
