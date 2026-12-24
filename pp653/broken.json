@@ -1,0 +1,64 @@
+{
+  "format": "profiprofit-exchange",
+  "version": 1,
+  "kind": "lesson",
+  "plan": {
+    "schemaVersion": 1,
+    "readiness": "draft",
+    "title": "Inline Choice · Demo",
+    "cefr": "A1",
+    "age": "Children",
+    "duration": 8,
+    "framework": "Custom",
+    "grammar": "",
+    "vocabulary": "Verbs",
+    "topicTags": [],
+    "outcomes": "Choose verb forms.",
+    "objectives": [],
+    "stages": [
+      {
+        "id": "practice",
+        "name": "Practice",
+        "minutes": 8,
+        "purpose": "Choose verb forms.",
+        "notes": "",
+        "homework": false,
+        "reflection": false
+      }
+    ],
+    "blocks": [
+      {
+        "id": "test-653",
+        "stage": "practice",
+        "title": "Same Situation, Different Meaning",
+        "minutes": 8,
+        "type": "text",
+        "choiceMode": "inline",
+        "instructions": "Choose the correct verbs.",
+        "content": "She ⟦choice:recap-1⟧ every day. They ⟦choice:missing-link⟧ on Sundays.",
+        "items": [
+          {
+            "inlineChoiceId": "context-choice-1",
+            "prompt": "run",
+            "expected": "run",
+            "options": [
+              "run",
+              "runs"
+            ],
+            "choiceAnswerIndex": 0
+          },
+          {
+            "inlineChoiceId": "recap-1",
+            "prompt": "reads",
+            "expected": "reads",
+            "options": [
+              "reads",
+              "read"
+            ],
+            "choiceAnswerIndex": 0
+          }
+        ]
+      }
+    ]
+  }
+}
