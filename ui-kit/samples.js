@@ -107,7 +107,7 @@ const samples={
     null
    ]
   ],
-  "<button type=\"button\" class=\"mb-exchange-action mb-import-action\" aria-label=\"Импорт\" title=\"Импорт\" aria-haspopup=\"menu\" aria-expanded=\"false\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12m-5-5 5 5 5-5\"></path><path d=\"M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4\"></path></svg></button>"
+  "<button type=\"button\" class=\"mb-exchange-action mb-import-action\" aria-label=\"Импорт\" title=\"Импорт\" aria-haspopup=\"menu\" aria-expanded=\"false\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12m-5-5 5 5 5-5\"></path><path d=\"M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4\"></path></svg></button>"
  ],
  "builder-mb-join-previous": [
   [
@@ -202,7 +202,7 @@ const samples={
     null
    ]
   ],
-  "<button type=\"button\" class=\"mb-fillers-toggle\" aria-pressed=\"false\" aria-label=\"Игры\" title=\"Игры\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"></rect><circle cx=\"8\" cy=\"8\" r=\".8\"></circle><circle cx=\"16\" cy=\"8\" r=\".8\"></circle><circle cx=\"12\" cy=\"12\" r=\".8\"></circle><circle cx=\"8\" cy=\"16\" r=\".8\"></circle><circle cx=\"16\" cy=\"16\" r=\".8\"></circle></svg></button>"
+  "<button type=\"button\" class=\"mb-fillers-toggle\" aria-pressed=\"false\" aria-label=\"Игры\" title=\"Игры\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"></rect><circle cx=\"8\" cy=\"8\" r=\".8\"></circle><circle cx=\"16\" cy=\"8\" r=\".8\"></circle><circle cx=\"12\" cy=\"12\" r=\".8\"></circle><circle cx=\"8\" cy=\"16\" r=\".8\"></circle><circle cx=\"16\" cy=\"16\" r=\".8\"></circle></svg></button>"
  ],
  "preview-mb-teacher-hints-toggle": [
   [
@@ -222,6 +222,51 @@ const samples={
     null
    ]
   ],
-  "<label class=\"mb-teacher-hints-toggle\" title=\"Подсказки\"><input aria-label=\"Подсказки\" type=\"checkbox\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewbox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6m-5 4h4M8 15c0-2-3-3-3-7a7 7 0 1 1 14 0c0 4-3 5-3 7l-.5 1h-7z\"></path></svg></label>"
+  "<label class=\"mb-teacher-hints-toggle\" title=\"Подсказки\"><input aria-label=\"Подсказки\" type=\"checkbox\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6m-5 4h4M8 15c0-2-3-3-3-7a7 7 0 1 1 14 0c0 4-3 5-3 7l-.5 1h-7z\"></path></svg></label>"
+ ],
+ "check": [
+  [
+   [
+    "section",
+    "mb-builder mb-student-preview",
+    "true"
+   ],
+   [
+    "div",
+    "mb-preview-workspace",
+    null
+   ],
+   [
+    "article",
+    "mb-student-card",
+    null
+   ],
+   [
+    "div",
+    "mb-student-body",
+    null
+   ],
+   [
+    "section",
+    "mb-combined-element",
+    null
+   ],
+   [
+    "div",
+    "mb-exercise-presentation",
+    null
+   ],
+   [
+    "section",
+    "mb-tf-preview",
+    null
+   ],
+   [
+    "div",
+    "mb-check-actions",
+    null
+   ]
+  ],
+  "<button type=\"button\">Проверить</button>"
  ]
 }

@@ -18,7 +18,7 @@ html[data-theme] body{background:var(--k-bg)!important;margin:0;overflow:auto!im
 #catalog .k-box{margin:18px 0 28px;background:var(--k-card);border:1px solid var(--k-line);border-radius:18px;padding:22px}
 #catalog .k-title{font:700 22px/1.25 var(--pp-ui-font);margin:0 0 16px;justify-content:space-between}
 #catalog .k-small{font:400 14px/1.35 var(--pp-ui-font)}
-#catalog .k-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#catalog .k-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #catalog .k-tile{min-width:0;border:1px solid var(--k-line);border-radius:13px;padding:12px}
 #catalog .k-source{justify-content:space-between;line-height:1.2;font-size:15px;font-weight:650}
 #catalog .k-cell{justify-content:center;min-height:68px;min-width:0;flex-direction:column;gap:7px;overflow-wrap:anywhere}
@@ -60,3 +60,5 @@ html[data-theme] body{background:var(--k-bg)!important;margin:0;overflow:auto!im
 @media(max-width:1020px){#catalog .k-row.k-field{grid-template-columns:1fr}}
 @media(max-width:440px){#catalog .k-row:has([data-ref="check"]){grid-template-columns:1fr}}
 @media(max-width:365px){#catalog .k-row.k-wide{grid-template-columns:minmax(0,1fr)}}
+
+.kit .hero a{color:var(--k-ac);text-decoration:underline;text-underline-offset:3px;font-weight:600;margin-right:16px}

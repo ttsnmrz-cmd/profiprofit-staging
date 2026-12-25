@@ -51,14 +51,11 @@ function sample(id,i){
  function nest(tag,cls,inner){
   const n=document.createElement(tag);n.className='k-wrap '+cls
   if(inner)n.dataset.lessonInnerScroll='true'
+  if(n.classList.contains('mb-builder'))n.dataset.builderSurface=n.classList.contains('mb-authoring')?'editor':'preview'
   head.append(n);head=n
  }
  if(id!=='date'&&id!=='follow')nest('section','ml-preview local-materials-preview ml-builder-host')
- if(id==='check'){
-  nest('section','mb-builder mb-student-preview',true);nest('div','mb-student-body');nest('div','mb-check-actions')
-  head.innerHTML='<button type="button">Проверить</button>'
- }else if(samples[id]){
-  const [path,html]=samples[id]
+ if(samples[id]){  const [path,html]=samples[id]
   path.forEach(a=>nest(...a));head.innerHTML=html
  }else if(id==='follow'){
   nest('section','live-shell');nest('div','live-top')
@@ -82,7 +79,7 @@ function sample(id,i){
   }
  }
  const el=head.querySelector('input,button,select')
- el.setAttribute('aria-label',[...buttons,...fields,...extra].find(x=>x[0]===id)[1]+' · '+labels[Math.max(i,0)])
+ el.setAttribute(el.textContent.trim()||el.hasAttribute('aria-label')?'aria-description':'aria-label',[...buttons,...fields,...extra].find(x=>x[0]===id)[1]+' · '+labels[Math.max(i,0)])
  if(el.type==='checkbox')el.checked=i===1
  if(el.type==='select-one'&&i===1)el.selectedIndex=1
  if(i===3&&id==='audio'){
@@ -129,12 +126,13 @@ function metrics(){
   const el=tile.querySelector('.k-cell button'),css=getComputedStyle(el)
   const h=Math.round(el.getBoundingClientRect().height),f=css.fontSize,shadow=css.boxShadow!=='none'
   data.push([h,f,shadow,css.fontWeight])
-  tile.lastChild.textContent=h+' px · '+f+' · '+(shadow?'с тенью':'без тени')
+  tile.lastChild.textContent='Радиус '+css.borderRadius+' · '+h+' px · '+f+' · '+(shadow?'с тенью':'без тени')
   tile.lastChild.title='Насыщенность '+css.fontWeight+' · '+css.boxShadow
  }
  if(!data.length)return
  const details=['высота','размер текста','тень','насыщенность'].filter((_,j)=>new Set(data.map(row=>row[j])).size>1)
- $('.k-note').textContent=details.length?'Отличается '+details.join(', ')+'.'+(details.includes('насыщенность')?' Насыщенность по порядку — '+data.map(row=>row[3]).join(' / ')+'.':''):'Высота, размер текста, насыщенность и наличие тени совпадают.'
+ $('.k-note').textContent='Эталон — белая «Проверить» в импорте. '+(details.length?'Сохранены различия в оформлении ('+details.join(', ')+').':'')
+
 }
 function group(title,items,labels,detail){
  if(!items.length)return
@@ -156,9 +154,9 @@ function render(){
  root.replaceChildren()
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===page))
  if(page===0){
-  const s=section('Сравнение в шапке','Высота · кегль · тень')
+  const s=section('Сравнение кнопок','Радиус · высота · кегль · тень')
   const grid=document.createElement('div');grid.className='k-grid'
-  for(const item of buttons.slice(0,4)){
+  for(const item of buttons.slice(0,6)){
    const tile=document.createElement('div');tile.className='k-tile'
    const meta=document.createElement('div');meta.className='k-meta'
    tile.append(star(item,true),sample(item[0],-1),meta);grid.append(tile)
@@ -179,6 +177,7 @@ function render(){
 }
 function apply(){
  document.documentElement.dataset.theme=dark?'dark':'light'
+ document.querySelectorAll('[data-screen]').forEach(a=>a.href='screens/?theme='+document.documentElement.dataset.theme+(a.dataset.screen==='preview'?'&preview':''))
  theme.textContent=dark?'☀︎ Светлая':'☾ Тёмная'
  metrics()
 }
