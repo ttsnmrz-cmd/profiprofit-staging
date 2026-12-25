@@ -5,17 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Домашние задания · #680</title>
 <link rel="stylesheet" href="legacy/css/style.css">
-<link rel="stylesheet" href="legacy/css/classroom-redesign.css?v=848d770">
-<link rel="stylesheet" href="legacy/css/design-system.css?v=848d770">
+<link rel="stylesheet" href="legacy/css/classroom-redesign.css?v=b2072b4">
+<link rel="stylesheet" href="legacy/css/design-system.css?v=b2072b4">
 <style>
-*{box-sizing:border-box}body{margin:0;padding:16px}.hidden{display:none!important}.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
+*{box-sizing:border-box}body{margin:0}.hidden{display:none!important}.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
 .flex-1{flex:1}.min-w-0{min-width:0}.mb-2{margin-bottom:8px}.font-semibold{font-weight:600}.font-bold{font-weight:700}
 button{color:inherit;background:transparent;border:0;cursor:pointer}h1,h2,h3,p{margin:0}.native-student-detail{padding:16px}
+@media(max-width:768px){
+#teacher-app .native-layout,#teacher-app .native-layout.sidebar-collapsed{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+#teacher-app .native-layout>.native-sidebar{display:none!important}
+#teacher-app #tab-students,#teacher-app #tab-students .native-students-grid,#teacher-app #native-student-detail,#teacher-app #tab-students .native-students-panel{min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#teacher-app #tab-students .native-students-grid{grid-template-columns:minmax(0,1fr)!important}
+#teacher-app #native-student-detail{padding:14px!important}
+#teacher-app #native-student-detail .native-detail-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;width:100%!important;min-width:0!important}
+#teacher-app #native-student-detail .native-detail-tabs button{min-width:0!important;width:100%!important;padding:10px 4px!important;white-space:normal!important;font-size:13px!important;overflow-wrap:anywhere}
+#teacher-app #native-student-detail .native-student-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#teacher-app #native-student-detail .native-student-stats>div{min-width:0!important;padding:10px!important}
+#teacher-app #native-student-detail .native-student-stats strong{font-size:clamp(14px,4vw,18px)!important;overflow-wrap:anywhere;white-space:normal!important}
+#teacher-app #native-student-detail :is(.native-detail-body,.native-history-scroll,.native-overview-section,.native-student-identity){min-width:0!important;max-width:100%!important}
+#teacher-app #native-student-detail :is(.native-section-heading,.native-lesson-filters,.native-selected-heading){flex-wrap:wrap!important;gap:8px!important}
+#teacher-app #native-student-detail .native-lesson-filters select{min-width:0!important;max-width:100%!important;flex:1 1 120px!important}
+#teacher-app #native-student-detail .native-history-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0!important;width:100%!important;gap:6px!important}
+#teacher-app #native-student-detail .native-history-row>*{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+#teacher-app #native-student-detail .native-student-identity h2{overflow-wrap:anywhere}
+}
 </style>
 <body>
-<div id="teacher-app"><main id="teacher-main">
+<div id="teacher-app"><div class="native-layout">
+<aside class="native-sidebar">
+<button type="button" class="native-sidebar-toggle" aria-label="Свернуть или развернуть меню" onclick="this.parentElement.parentElement.classList.toggle('sidebar-collapsed')">☰</button>
+<a href="#native-student-detail" class="native-nav-text">Карточка ученика</a>
+</aside>
+<main id="teacher-main">
 <section id="tab-students">
-<div class="native-page-heading"><div><h1>Ученики</h1><p>Тестовые данные · #680 · 848d770</p></div><button type="button" class="native-add-button" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">Сменить тему</button></div>
+<div class="native-page-heading"><div><h1>Ученики</h1><p>Тестовые данные · #680 · b2072b4</p></div><button type="button" class="native-add-button" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">Сменить тему</button></div>
 <div class="native-students-grid">
 <div class="app-card native-students-panel">
 <div class="native-student-list-tabs">
@@ -29,11 +52,11 @@ button{color:inherit;background:transparent;border:0;cursor:pointer}h1,h2,h3,p{m
 <div id="native-student-detail" class="app-card native-student-detail"></div>
 </div>
 </section>
-</main></div>
+</main></div></div>
 
 <script src="legacy/js/i18n.js"></script>
 <script src="legacy/js/payment-creation.js"></script>
-<script src="legacy/js/students.js?v=848d770"></script>
+<script src="legacy/js/students.js?v=b2072b4"></script>
 <script src="legacy/js/native-live-notes.js"></script>
 <script>
 const groups=[{id:'sample-group',name:'Английский B1'}], lessonMembers=[];
@@ -50,7 +73,7 @@ const lessonEndTimestamp=l=>Date.parse(l.date+'T'+l.time+':00Z');
 const headers={}, calls=[];
 window.previewHomeworkCalls=calls;
 const plan={stages:[{id:'hw',name:'Homework',homework:true}],blocks:[{id:'sample',stage:'hw',title:'Review these phrases',type:'text'}],title:'Speaking practice'};
-const homeworkRows=[{"id": "demo-hw-1", "title": "Present Perfect", "status": "assigned", "assigned_at": "2026-12-22", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-2", "title": "Путешествия — диалог на стойке регистрации", "status": "in_progress", "assigned_at": "2026-12-21", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-3", "title": "Словарь к уроку 7", "status": "submitted", "assigned_at": "2026-12-20", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-4", "title": "Аудирование и пересказ", "status": "returned", "assigned_at": "2026-12-19", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-5", "title": "Past Simple", "status": "reviewed", "assigned_at": "2025-12-18", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}].map(r=>({...r,material_snapshot:plan}));
+const homeworkRows=[{"id": "demo-hw-1", "title": "Present Perfect", "status": "assigned", "assigned_at": "2026-12-22", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-2", "title": "Путешествия — диалог на стойке регистрации и обсуждение условий бронирования номера в гостинице", "status": "in_progress", "assigned_at": "2026-12-21", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-3", "title": "Словарь к уроку 7", "status": "submitted", "assigned_at": "2026-12-20", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-4", "title": "Аудирование и пересказ", "status": "returned", "assigned_at": "2026-12-19", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-5", "title": "Past Simple", "status": "reviewed", "assigned_at": "2025-12-18", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}].map(r=>({...r,material_snapshot:plan}));
 const previewPaymentCalls=[], previewPaymentIds=new Map();
 window.previewPaymentCalls=previewPaymentCalls;
 async function db(path,opts){
