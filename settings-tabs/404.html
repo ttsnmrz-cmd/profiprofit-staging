@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="pp-source-sha" content="9406575f9d57f5efc642b954b5cf662f28b358f2"><meta name="referrer" content="no-referrer">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; frame-src 'none'">
+<script src="/profiprofit-staging/settings-tabs/preview-api.js?v=33cf13bd0d44d9ce"></script><meta name="pp-source-sha" content="9406575f9d57f5efc642b954b5cf662f28b358f2"><meta name="referrer" content="no-referrer">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ProfiProfit</title>
+<title>ProfiProfit · #677</title>
 <script>if(new URLSearchParams(location.search).get("ui")==="next")document.documentElement.classList.add("next-ui-preview");</script>
 <link rel="icon" type="image/svg+xml" href="/profiprofit-staging/settings-tabs/legacy/favicon-contrast.svg?v=20261203-contrast">
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <link rel="stylesheet" href="/profiprofit-staging/settings-tabs/legacy/css/style.p0-20261214.css?v=cf6562bf6dad592c">
 <style id="student-lesson-controls">.student-lessons-scroll{max-height:294px;overflow-y:auto;scroll-behavior:smooth;padding-right:4px}.student-lessons-scroll::-webkit-scrollbar{width:5px}.student-lessons-scroll::-webkit-scrollbar-thumb{background:#c9c2d2;border-radius:99px}.student-attendance-menu{min-width:250px}</style><link rel="stylesheet" href="/profiprofit-staging/settings-tabs/legacy/css/classroom-redesign.css?v=718393fa8b51f261">
 <style id="classroom-heading-cleanup">#tab-materials>.native-page-heading{display:none}#classroom-materials-root .ml-breadcrumbs:not(:has(span)){visibility:hidden}</style>
@@ -112,7 +113,13 @@ html[data-theme="dark"] #lesson-modal .soft-input{border-color:#746b84!important
 #lesson-modal #edit-duration{width:72px!important;flex:none!important}
 #lesson-modal #edit-price{display:block;width:120px!important}
 @media(max-width:380px){#lesson-modal #lesson-date-picker-wrap{grid-column:1/-1}#lesson-modal #lesson-date-display{max-width:180px}}
-</style><link rel="stylesheet" href="/profiprofit-staging/settings-tabs/legacy/css/landing-approved.p0-20261214.css?v=3fe8de6c18576c81"></head>
+</style><link rel="stylesheet" href="/profiprofit-staging/settings-tabs/legacy/css/landing-approved.p0-20261214.css?v=3fe8de6c18576c81"><style>
+@media(min-width:901px){
+ #teacher-app .native-layout>.native-sidebar{display:none!important}
+ #teacher-app .native-layout{grid-template-columns:minmax(0,1fr)!important}
+ #teacher-app #teacher-main{max-width:980px;margin-inline:auto;width:100%}
+}
+</style></head>
 <body class="text-slate-800 min-h-screen">
 <div id="student-public-view" class="hidden max-w-3xl mx-auto p-4">
 <div class="app-card rounded-3xl p-5 md:p-6">
@@ -246,7 +253,7 @@ html[data-theme="dark"] #lesson-modal .soft-input{border-color:#746b84!important
 </section>
 <section id="tab-system-health" class="hidden"><div id="platform-system-health-content" data-classroom-root aria-live="polite"></div></section>
 <section id="tab-settings" class="hidden space-y-5">
-  <div><h2 id="settings-heading" class="text-2xl font-bold">Настройки</h2><p class="text-sm text-slate-500 mt-1">Настройте ProfiProfit под свой часовой пояс и рабочий процесс.</p></div>
+  <div><p class="text-sm font-semibold">#677 · Тестовые данные · Изменения сбросятся при перезагрузке / Demo data · Changes reset on reload</p><h2 id="settings-heading" class="text-2xl font-bold">Настройки</h2><p class="text-sm text-slate-500 mt-1">Настройте ProfiProfit под свой часовой пояс и рабочий процесс.</p></div>
   <div role="tablist" aria-labelledby="settings-heading" class="pp-settings-tabs">
     <button type="button" role="tab" id="settings-tab-general" aria-controls="settings-general" aria-selected="true">Общие</button>
     <button type="button" role="tab" id="settings-tab-notifications" aria-controls="settings-notifications" aria-selected="false" tabindex="-1">Уведомления</button>
@@ -329,17 +336,17 @@ html[data-theme="dark"] #lesson-modal .soft-input{border-color:#746b84!important
 </section>
 <section id="tab-materials" class="hidden"><div class="native-page-heading"><div><div class="native-eyebrow">LIBRARY</div><h1>Материалы</h1><p>Папки, уроки и упражнения</p></div></div><div id="classroom-materials-root"></div><div id="native-materials-fallback" class="hidden"><div class="app-card rounded-3xl p-5"><div id="materials-status" class="text-sm text-slate-500 mb-3">Подключаем библиотеку…</div><div class="native-materials-workspace"><div id="materials-library" class="native-materials-list"></div><div id="native-material-preview" class="native-material-preview"><div class="native-material-placeholder">Выберите материал слева, чтобы посмотреть содержимое.</div></div></div></div></div></section></main></div><div id="error-box" class="hidden fixed bottom-4 left-4 bg-red-50 border border-red-200 text-red-700 p-3 rounded-xl shadow-lg"></div>
 </div></div>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
-<script src="/profiprofit-staging/settings-tabs/legacy/js/config.p0-20261214.js?v=2f1f4b08daae7708"></script>
+
+<script src="/profiprofit-staging/settings-tabs/legacy/js/config.p0-20261214.js?v=2f1c6e8874db706e"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/native-live-notes.js?v=5b235246b8b511e3"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/payment-creation.p0-20261214.js?v=f971e314d8072c7d"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/lesson-feedback.js?v=4875e5b3e9b13dfd"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/students.p0-20261214.js?v=20d2bab962513e3e"></script>
-<script src="/profiprofit-staging/settings-tabs/legacy/js/platform-access.js?v=915292e9f777c3c9"></script>
+<script src="/profiprofit-staging/settings-tabs/legacy/js/platform-access.js?v=e7a75f4dd292204d"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/content-skeleton.js?v=8a3433b9dd028aeb"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/teacher-ai-rules.js?v=5d7aace207142296"></script>
-<script src="/profiprofit-staging/settings-tabs/legacy/js/app.p0-20261214.js?v=35d2e4730d060409"></script>
-<link rel="stylesheet" href="/profiprofit-staging/settings-tabs/legacy/classroom-assets/classroom.css?v=b585e10c1d6274c7"><template id="pp-classroom-script"><script src="/profiprofit-staging/settings-tabs/legacy/classroom-assets/classroom.p0-20261214.js?v=54a24e3399ce24a0"></script></template>
+<script src="/profiprofit-staging/settings-tabs/legacy/js/app.p0-20261214.js?v=74ba26856d71ad08"></script>
+<link rel="stylesheet" href="/profiprofit-staging/settings-tabs/legacy/classroom-assets/classroom.css?v=b585e10c1d6274c7">
 <script src="/profiprofit-staging/settings-tabs/legacy/js/native-materials.js?v=75640496fbd1df75"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/lessons.js?v=16f58a557efbbba7"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/calendar.js?v=b035c09c4773457b"></script>

@@ -1,4 +1,4 @@
-const { createClient } = supabase;
+
 
 const THEME_STORAGE_KEY='profiprofit-theme';
 function applyTheme(theme){
@@ -30,7 +30,7 @@ function toggleProfileMenu(){
   const menu=document.getElementById('profile-menu');
   const button=document.getElementById('profile-menu-button');
   if(!menu||!button)return;
-  ppInstallTeacherWallpaperMenu(menu);
+
   const opening=menu.classList.contains('hidden');
   menu.classList.toggle('hidden',!opening);
   button.setAttribute('aria-expanded',String(opening));
@@ -55,17 +55,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   applyTheme(theme);
 });
 
-const supabaseClient = createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_OUT'){if(typeof ppAdminReset==='function')ppAdminReset();platformAdmin=false;ppTeacherAppearance=null;window.currentUser=null;window.ppTeacherRules?.reset();resetIntegratedMaterials();showTeacherLanding();}
-  if(session?.access_token){
-    setRestAuthToken(session).catch(()=>{});
-  }
-});
+const supabaseClient = settingsPreview.client;
 
 // Teacher appearance uses the authenticated account row. The legacy keys are a first-run seed.
 let ppTeacherAppearance=null,ppTeacherAppearanceApplying=false;
@@ -322,7 +312,7 @@ async function loadTeacherTimezone(userId){
   const notice=document.getElementById('homework-tg');
   if(notice)notice.value='auto';
   if(userId){
-    const rows=await db('/profiles?id=eq.'+encodeURIComponent(userId)+'&select=id,name,timezone,homework_telegram,telegram_username,telegram_chat_id,telegram_link_token,telegram_connected_at');
+    const rows=await db('/profiles');
     if(Array.isArray(rows)&&rows[0]){
       if(isValidTimezone(rows[0].timezone))timezone=rows[0].timezone;
       window.teacherProfile=rows[0];
@@ -509,37 +499,8 @@ async function refreshRestAuthSession(){
   return data?.session||null;
 }
 
-async function db(path,opt={},retryAuth=true){
-  // Keep REST requests aligned with the current Supabase Auth session.
-  try{
-    const {data:{session}}=await supabaseClient.auth.getSession();
-    await setRestAuthToken(session);
-  }catch(e){
-    console.warn('Could not read Supabase auth session:',e);
-  }
+const db = settingsPreview.db;
 
-  const r=await fetch(API+path,{
-    ...opt,
-    headers:{
-      ...headers,
-      ...(opt.headers||{})
-    }
-  });
-
-  const t=await r.text();
-
-  // A restored browser session can occasionally contain a JWT whose iat
-  // is rejected by PostgREST as being in the future. Refresh the Auth
-  // session once and retry the same request with the new access token.
-  if(!r.ok && retryAuth && /PGRST303|JWT issued at future/i.test(t)){
-    await refreshRestAuthSession();
-    return db(path,opt,false);
-  }
-
-  if(!r.ok)throw new Error(t||r.statusText);
-
-  return t.trim()?JSON.parse(t):null;
-}
 function lessonMembersFor(l){
   return lessonMembers.filter(
     m=>String(m.lesson_id)===String(l.id)
@@ -747,6 +708,7 @@ function switchTab(t,options={}){
     }
   });
   const nextPath=TAB_PATHS[t];
+  if(t==='settings')options.history=false;
   if(options.history!==false&&location.pathname!==nextPath){
     const method=options.replace?'replaceState':'pushState';
     const params=new URLSearchParams(location.search);
@@ -2499,7 +2461,7 @@ function ppWallpaperUrl(file){
 }
 function ppStudentBackgroundImage(key){
  const item=ppStudentBackgrounds[ppResolveWallpaper(key)];
- if(item?.wallpaper)return 'url("'+ppWallpaperUrl(item.wallpaper)+'?v=20261126-3")';
+ if(item?.wallpaper)return 'none';
  return item?'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240"><rect width="320" height="240" fill="'+item.color+'"/>'+item.art+'</svg>')+'")':'none';
 }
 function ppApplyStudentBackground(){
@@ -3551,107 +3513,7 @@ function waitForInitialMaterialRestore(userId){
  });
 }
 
-async function initApp(){
-
-  const entryParams=new URLSearchParams(location.search);
-  if(entryParams.has('student')||entryParams.has('token'))window.ppRequestClassroom?.();
-  if(await initPublicStudent())return;
-  const route=getTabFromPath();
-  const startupKind=route==='system-health'?'health':route==='calendar'?'dashboard':route;
-  const loader=showAppLoadingOverlay('skeleton',startupKind);
-  let materialRestore=null;
-
-  try{
-
-    const yearEl=document.getElementById('current-year');
-    if(yearEl)yearEl.textContent=String(new Date().getFullYear());
-
-    // getSession restores the persisted session and refreshes it when necessary.
-    // Do not rotate a valid refresh token on every reload. REST requests retain
-    // their targeted retry for PGRST303 / JWT issued at future.
-    const {data:{session},error}=await supabaseClient.auth.getSession();
-
-    if(error){
-      throw error;
-    }
-
-    if(typeof ppTeacherInviteSetup==='function'&&await ppTeacherInviteSetup(session))return;
-    if(!session){
-      window.currentUser=null;window.ppTeacherRules?.reset();
-      resetIntegratedMaterials();
-      showTeacherLanding();
-      return;
-    }
-    if(typeof ppCheckTeacherAccess==='function'&&!await ppCheckTeacherAccess(session.user))return;
-    window.currentUser=session.user;
-    window.ppRequestClassroom?.();
-    await ppRestoreTeacherAppearance(session.user);
-    if(window.currentUser?.id!==session.user.id)return;
-
-    document.getElementById('landing-page')?.classList.add('hidden');
-    document.getElementById('teacher-app')?.classList.remove('hidden');
-    document.getElementById('teacher-header')?.classList.remove('hidden');
-    document.getElementById('teacher-main')?.classList.remove('hidden');
-
-    headers = {
-      apikey: SUPABASE_KEY,
-      Authorization:
-        'Bearer '+session.access_token,
-      'Content-Type':
-        'application/json'
-    };
-
-    // Materials has its own authenticated repository. Restore this route even
-    // when an unrelated dashboard request fails, without dispatching a
-    // "return to library" action that would close the restored editor.
-    const initialTab=getTabFromPath();
-    if(initialTab==='materials'){switchTab('materials',{history:false});materialRestore=waitForInitialMaterialRestore(session.user.id);}
-    await loadTeacherTimezone(session.user?.id);
-
-    // Supabase may still be finishing session restoration immediately
-    // after a browser refresh. Give it one short retry instead of leaving
-    // the dashboard empty if the first REST request races that process.
-    let loaded=false;
-    let lastError=null;
-    for(let attempt=0;attempt<2&&!loaded;attempt++){
-      try{
-        await loadData();
-        loaded=true;
-      }catch(e){
-        lastError=e;
-        if(attempt===0){
-          await new Promise(resolve=>setTimeout(resolve,500));
-        }
-      }
-    }
-
-    if(!loaded)throw lastError;
-    if(window.currentUser?.id!==session.user.id)return;
-    await initializePlatformMonitoring();
-    if(window.currentUser?.id!==session.user.id)return;
-
-    // A page refresh with an existing session goes through initApp(),
-    // not loginTeacher(). Render the dashboard on this path too.
-    renderDashboard();
-    renderWeek();
-    renderDay();
-    renderStudents();
-    if(initialTab!=='materials')await switchTab(getTabFromPath(),{replace:true});
-    openHomeworkLink();
-
-  }catch(e){
-
-    console.error(
-      'initApp error:',
-      e
-    );
-
-    showError(e);
-  }finally{
-    if(materialRestore)await materialRestore;
-    loader.remove();
-  }
-}
+const initApp = settingsPreview.start;
 
 function lessonGroupContext(){
   const id=document.getElementById(
@@ -4207,7 +4069,7 @@ function ppResolveTeacherWallpaper(key,theme=document.documentElement.dataset.th
 function ppTeacherWallpaperImage(key){
  key=ppResolveTeacherWallpaper(key);
  if(key==='lavender')return ppStudentBackgroundImage('wallpaper-lavender-ribbons');
- if(key==='dark')return 'url("'+ppWallpaperUrl('Luminous Indigo Wave Ribbons.png')+'")';
+ if(key==='dark')return 'none';
  return ppStudentBackgroundImage(key);
 }
 function ppApplyTeacherWallpaper(){

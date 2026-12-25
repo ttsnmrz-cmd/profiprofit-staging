@@ -1,7 +1,4 @@
-const SUPABASE_URL = 'https://ffwhgvhdrsbyqcxtwris.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_4NxV05DAjldG2LZ3Qo-sog_9I_Gv0hm';
-const API = SUPABASE_URL + '/rest/v1';
-const AUTH_SITE_URL = 'https://ttsnmrz-cmd.github.io/profiprofit-staging/settings-tabs/';
+const SUPABASE_KEY = '';
 
 function authSetError(id,message){
   const el=document.getElementById(id);
