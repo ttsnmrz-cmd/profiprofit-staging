@@ -1,3 +1,4 @@
+window.settingsPreviewPlan={used:920*1024**2,limit:1024**3,expires:'2030-12-31'};
 // #677 only. This document never reads the shared origin's preferences or auth session.
 for (const name of ['localStorage','sessionStorage']) {
   const values = new Map();
@@ -41,7 +42,7 @@ const settingsPreview = (() => {
     window.currentUser=user;
     document.getElementById('landing-page').classList.add('hidden');
     for(const id of ['teacher-app','teacher-header','teacher-main'])document.getElementById(id).classList.remove('hidden');
-    document.querySelectorAll('[data-native-tab],.teacher-nav,.profile-logout,.profile-menu-divider,#teacher-telegram-connect,#teacher-telegram-link + button,#settings-notifications a').forEach(el=>el.remove());
+    document.querySelectorAll('[data-native-tab],.teacher-nav,.profile-logout,.profile-menu-divider,#settings-notifications a').forEach(el=>el.remove());
     await loadTeacherTimezone(user.id);
     switchTab('settings',{history:false});
   }
