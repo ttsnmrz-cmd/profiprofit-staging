@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta name="pp-source-sha" content="699e600b066e18f01b74ec0f15f59ef6ae59ab55"><meta name="referrer" content="no-referrer">
+<head><meta name="pp-source-sha" content="9406575f9d57f5efc642b954b5cf662f28b358f2"><meta name="referrer" content="no-referrer">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ProfiProfit</title>
 <script>if(new URLSearchParams(location.search).get("ui")==="next")document.documentElement.classList.add("next-ui-preview");</script>
@@ -309,11 +309,11 @@ html[data-theme="dark"] #lesson-modal .soft-input{border-color:#746b84!important
   </div>
   <div role="tabpanel" id="settings-plan" aria-labelledby="settings-tab-plan" tabindex="0" class="app-card rounded-3xl p-5 md:p-6 space-y-4" hidden>
     <div><h3 class="text-lg font-bold">Пробный доступ и лимиты</h3>
-      <p class="text-sm text-slate-500 mt-1">Тестовое превью. Данные аккаунта пока не подключены.</p></div>
+      <p class="text-sm font-semibold mt-1">Тестовый пример. Дата и объёмы вымышлены и не относятся к вашему аккаунту.</p></div>
     <dl class="grid md:grid-cols-2 gap-4">
-      <div><dt class="font-semibold">Дата окончания демо</dt><dd class="text-xl mt-1">—</dd></div>
-      <div><dt class="font-semibold">Хранилище</dt><dd class="text-xl mt-1">— / —</dd>
-        <dd class="text-sm text-slate-500">Использовано / доступно</dd></div>
+      <div><dt class="font-semibold">Дата окончания демо</dt><dd class="text-xl mt-1"><time datetime="2030-12-31" id="settings-demo-date">31.12.2030</time></dd></div>
+      <div><dt class="font-semibold">Хранилище</dt><dd class="text-xl mt-1" id="settings-demo-usage">920 МБ / 1 ГБ</dd>
+        <dd class="text-sm text-slate-500">Использовано / доступно<meter class="block w-full mt-1" aria-hidden="true" min="0" low="0" high="900" optimum="0" max="1024" value="920"></meter></dd></div>
     </dl>
     <p class="text-sm">Если место заканчивается, напишите на profiprofit.com@gmail.com и укажите, какие изображения, аудио или видео можно удалить. Очистка корзины материалов не освобождает место в хранилище.</p>
   </div>
@@ -338,13 +338,13 @@ html[data-theme="dark"] #lesson-modal .soft-input{border-color:#746b84!important
 <script src="/profiprofit-staging/settings-tabs/legacy/js/platform-access.js?v=915292e9f777c3c9"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/content-skeleton.js?v=8a3433b9dd028aeb"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/teacher-ai-rules.js?v=5d7aace207142296"></script>
-<script src="/profiprofit-staging/settings-tabs/legacy/js/app.p0-20261214.js?v=ccc31271cabebe19"></script>
+<script src="/profiprofit-staging/settings-tabs/legacy/js/app.p0-20261214.js?v=35d2e4730d060409"></script>
 <link rel="stylesheet" href="/profiprofit-staging/settings-tabs/legacy/classroom-assets/classroom.css?v=b585e10c1d6274c7"><template id="pp-classroom-script"><script src="/profiprofit-staging/settings-tabs/legacy/classroom-assets/classroom.p0-20261214.js?v=54a24e3399ce24a0"></script></template>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/native-materials.js?v=75640496fbd1df75"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/lessons.js?v=16f58a557efbbba7"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/calendar.js?v=b035c09c4773457b"></script>
 <script src="/profiprofit-staging/settings-tabs/legacy/js/calendar-live-entry.p0-20261214.js?v=6a61cf31d6c6a5e9"></script>
-<script src="/profiprofit-staging/settings-tabs/legacy/js/i18n.p0-20261214.js?v=26e9d32a62a32a19"></script>
+<script src="/profiprofit-staging/settings-tabs/legacy/js/i18n.p0-20261214.js?v=034945dcd546ca88"></script>
 <!-- pages-trigger: routed-app-fix-20261122 -->
 <script src="/profiprofit-staging/settings-tabs/legacy/js/sidebar-toggle.js?v=30e55d0e4eff362b"></script><script>
 function ppMobileMenu(force,anchor){const layout=document.querySelector('#teacher-app .native-layout'),button=document.getElementById('pp-mobile-menu');if(!layout||!button)return;if(anchor&&document.querySelector('#classroom-materials-root .mb-student-preview [data-builder-menu]')){const r=anchor.getBoundingClientRect();const top=Math.min(r.bottom+6,Math.max(8,innerHeight-190));layout.style.setProperty('--pp-builder-nav-left',Math.max(8,Math.min(r.left,innerWidth-248))+'px');layout.style.setProperty('--pp-builder-nav-top',top+'px');layout.style.setProperty('--pp-builder-nav-height',Math.max(100,innerHeight-top-8)+'px');}const open=typeof force==='boolean'?force:!layout.classList.contains('pp-mobile-open');layout.classList.toggle('pp-mobile-open',open);if(open){document.getElementById('teacher-header')?.classList.remove('pp-mobile-profile');document.getElementById('profile-menu')?.classList.add('hidden');}button.setAttribute('aria-expanded',String(open));document.querySelectorAll('[data-builder-menu]').forEach(el=>el.setAttribute('aria-expanded',String(open)));}
