@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Learning progress · ProfiProfit</title>
+<link rel="stylesheet" href="legacy/css/style.css">
+<link rel="stylesheet" href="legacy/css/classroom-redesign.css">
+<link rel="stylesheet" href="legacy/css/design-system.css">
+<link rel="stylesheet" href="classroom.css"><style>
+*{box-sizing:border-box}body{margin:0;padding:16px}.hidden{display:none!important}.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.flex-1{flex:1}.min-w-0{min-width:0}.mb-2{margin-bottom:8px}.font-semibold{font-weight:600}.font-bold{font-weight:700}
+button{color:inherit;background:transparent;border:0;cursor:pointer}h1,h2,h3,p{margin:0}.native-student-detail{padding:16px}
+</style>
+<body>
+<div id="teacher-app"><main id="teacher-main">
+<section id="tab-students">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px"><strong>ProfiProfit · Learning progress</strong>
+<select id="view" aria-label="State" onchange="change()"><option value="empty">Нет тестов</option><option value="loading">Загрузка</option><option value="error">Ошибка → повторить</option><option value="data">Все статусы</option><option value="filtered">Фильтр</option><option value="readonly">Без доступа</option></select>
+<select id="lang" aria-label="Language" onchange="change()"><option>RU</option><option>EN</option><option>PL</option></select>
+<button class="primary-btn" style="border-radius:8px;padding:6px 12px" aria-label="Theme" id="theme" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">☀ / ☾</button>
+</div><div id="native-student-detail" class="app-card native-student-detail"></div>
+</section>
+<button style="display:none" data-native-tab="materials" onclick="materials()"></button><section id="materials" hidden><button onclick="location.reload()">← Learning progress</button><div id="classroom-materials-root"></div></section></main></div>
+
+<script src="classroom.js"></script><script src="legacy/js/i18n.js"></script>
+<script src="legacy/js/payment-creation.js"></script>
+<script src="legacy/js/students.js"></script>
+<script src="legacy/js/native-live-notes.js"></script>
+<script>
+const groups=[{id:'sample-group',name:'Английский B1'}], lessonMembers=[];
+const lessons=[
+ {id:'older',student_id:'1',date:'2026-12-19',time:'10:00',status:'conducted',price:40},
+ {id:'last',student_id:'1',date:'2026-12-21',time:'11:00',status:'conducted',price:40},
+ {id:'future',student_id:'1',date:'2026-12-28',time:'11:00',status:'scheduled',price:40}
+];
+const charge=new Set(['conducted']);
+const displayTime=t=>t,historyMaterialTitle=t=>t,historyDateLabel=d=>d;
+const statusClass={conducted:"bg-emerald-50",scheduled:"bg-slate-50"},statusLabels={conducted:"Completed",scheduled:"Scheduled"};
+const getTeacherTimezone=()=>"UTC",dateTimePartsInTimezone=date=>({date:date.toISOString().slice(0,10),time:date.toISOString().slice(11,16)});
+const lessonEndTimestamp=l=>Date.parse(l.date+'T'+l.time+':00Z');
+const headers={}, calls=[];
+window.previewHomeworkCalls=calls;
+const homeworkRows=[];async function db(){return []}
+const supabaseClient={
+ auth:{getUser:async()=>({data:{user:{id:'demo-teacher'}}}),getSession:async()=>({data:{session:{user:{id:'demo-teacher'},access_token:'preview-only'}}})},
+ functions:{invoke:async()=>({})},
+ from(table){
+  let ids=[];
+  const q={select(){return q},eq(){return q},order(){return q},in(_key,values){ids=values;return q;},then(resolve){
+   const plan={};const data=table==='teaching_lesson_plans'?[{id:'plan',body:plan}]:
+    table==='calendar_live_notes'?ids.filter(id=>['last','older'].includes(id)).map(id=>({lesson_id:id,plain:'Sample lesson notes',title:id==='last'?'Latest notes':'Earlier notes'})):[];
+   resolve({data});
+  }};
+  return q;
+ }
+};
+const students=Array.from({length:1},(_,i)=>({id:String(i+1),name:i===7?'Student 8 with a particularly long display name':'Анна',price:40,group_id:i%2===0?'sample-group':null}));
+const payments=[{student_id:'1',date:'2026-12-19',amount:40}];
+const esc=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]),money=v=>v+' BYN',localISO=d=>d.toISOString().slice(0,10),homeworkText=en=>en;
+const opts=new URLSearchParams(location.search),viewBox=document.querySelector('#view'),locale=document.querySelector('#lang');
+locale.value=(opts.get('lang')||'ru').toUpperCase();
+viewBox.value=opts.get('state')||'empty';
+document.documentElement.dataset.theme=opts.get('theme')||'light';
+const done={id:'a',title:'Present Simple',attemptNumber:1,assignedAt:'2026-12-10',status:'completed',completedAt:'2026-12-12',stats:{correct:4,total:5,manual:0,incorrect:1,unanswered:0},topics:[],units:[]}
+const rows=[done,...['assigned','in_progress','submitted'].map((status,i)=>({...done,id:status,status,stats:null,completedAt:null,title:['Past Simple','Reading comprehension · New Year traditions around the world','Listening'][i]}))]
+window.requests=[];
+let attempt=0;
+supabaseClient.rpc=async(name,args={})=>{
+ requests.push(args.p_action||name);
+ if(name==='diagnostic_catalog')return {data:{materials:[],nodes:[],editable:true}};
+ if(args.p_action==='result')return {data:rows.find(r=>r.id===args.p_id)};
+ if(args.p_action!=='history')return {data:[]};
+ const state=viewBox.value,first=attempt++===0;
+ if(state==='loading')return new Promise(()=>{});
+ await new Promise(resolve=>setTimeout(resolve,300));
+ if(first&&state==='error')return {error:{code:'PGRST500'}};
+ return {data:state==='filtered'?[done]:['error','data'].includes(state)?rows:[]};
+};
+function materials(){
+ document.getElementById('tab-students').hidden=true;
+ const target=document.getElementById('classroom-materials-root');
+ document.getElementById('materials').hidden=false;
+ window.mountProfiProfitMaterials(target,'demo-teacher',supabaseClient);
+}
+let ob;
+function change(){
+ ob?.disconnect();
+ const labels={
+ RU:['Нет тестов','Загрузка','Ошибка → повторить','Все статусы','Фильтр','Без доступа к каталогу'],
+ EN:['No tests','Loading','Error → retry','All statuses','Filtered','No catalog access'],
+ PL:['Brak testów','Ładowanie','Błąd → ponów','Wszystkie statusy','Filtr','Bez dostępu do katalogu']};
+ Array.from(viewBox.options).forEach((opt,i)=>opt.textContent=labels[locale.value][i]);
+
+ window.setLanguage(locale.value.toLowerCase());
+ document.documentElement.lang=locale.value.toLowerCase();
+ document.querySelector('[data-native-tab=materials]').disabled=viewBox.value==='readonly';
+ attempt=0;
+ nativeSelectedStudentId="1";
+ switchNativeStudentTab('progress');
+ if(viewBox.value==='filtered'){
+  ob=new MutationObserver(()=>{const input=document.querySelector('.pp-diagnostic-hide-completed input');if(input){ob.disconnect();input.click()}});
+  ob.observe(document.querySelector('#native-student-detail'),{subtree:true,childList:true});
+ }
+}
+change();
+</script>
