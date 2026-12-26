@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Вкладки и фокус · ProfiProfit UI Kit</title>
+<link rel="icon" href="../rings.svg">
+<link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/style.p0-20261214.css">
+<link rel="stylesheet" href="../css/classroom-redesign.css"><link rel="stylesheet" href="design-system.css">
+<link rel="stylesheet" href="teacher-intro.css"><link rel="stylesheet" href="intro-rich.css">
+<style>
+body{font-family:var(--pp-ui-font);margin:0}
+header,aside{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card-bg);color:var(--text-color);padding:16px max(16px,calc((100vw - 900px)/2))}
+header a{margin-right:auto;font-size:18px;font-weight:650}
+header :is(select,button){border:1px solid var(--border-color);border-radius:8px;padding:8px;background:var(--card-bg);color:inherit}
+#teacher-app{display:block!important;min-height:0!important;padding:clamp(12px,4vw,48px) 12px 64px;background-size:cover!important;background-position:center!important}
+#tab-settings{display:grid;gap:18px}
+#panel{display:grid;gap:20px}
+h1{font-size:22px;font-weight:700}
+aside{display:block;line-height:1.55}aside p{margin:6px 0}
+</style></head>
+<body><header><a href="../">‹ ProfiProfit UI Kit</a>
+<select id="lang" aria-label="Язык"><option>RU</option><option>EN</option><option>PL</option></select>
+<select id="wall" aria-label="Обои"><option>Лаванда</option><option>Космос</option><option>Индиго</option></select>
+<button id="theme">Тёмная тема</button></header>
+<main id="teacher-app"><div id="tab-settings">
+<div role="tablist" aria-label="Вкладки" class="pp-tab-strip pp-settings-tabs"></div>
+<div id="pp-teacher-intro" data-teacher-intro="editor"><div id="panel" role="tabpanel" tabindex="0"></div></div>
+</div></main>
+<aside><h1>Вкладки и фокус редактора</h1>
+<p>Смените обои и тему. Общая подложка остаётся непрозрачной. Ширина вкладок зависит от текста, выбранная вкладка выделена фиолетовым. Для переключения используйте ← и →.</p>
+<p>Поставьте курсор в текст и нажмите Shift + Tab. Рамка охватывает всё поле, а у выбранного инструмента есть собственный контур. Ввод остаётся только на этой странице.</p></aside>
+<script src="messages.js"></script><script src="intro-card.js"></script><script src="intro-rich.js"></script><script src="fields.js"></script>
+</body></html>
