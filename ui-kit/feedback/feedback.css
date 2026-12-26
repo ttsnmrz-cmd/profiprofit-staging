@@ -1,0 +1,40 @@
+.sample .kit{max-width:980px}
+.sample .bar{flex-wrap:wrap}
+.sample #lang{margin-left:auto;background:var(--k-card);padding:6px;border:1px solid var(--k-line);border-radius:8px}
+.pair{display:grid;grid-template-columns: minmax(250px, 310px) minmax(0, 540px);gap:clamp(20px,4vw,48px);margin:38px auto 24px}
+.pair h2,#note{font:500 15px/1.4 var(--pp-ui-font);color:var(--k-mute);margin-bottom:12px}
+.sample #menu,.sample .panel{font:16px/1.35 var(--pp-ui-font);background:var(--k-card)!important;color:var(--k-ink)!important;border:1px solid var(--k-line);box-shadow:none;padding:10px}
+.sample #menu .profile-menu-item{font-size:16px;min-height:44px}
+.sample #menu .selected,.sample .choice:hover,.sample .contact:hover,.sample .dismiss:hover{background:var(--k-tint)!important;color:var(--k-ac)!important}
+.sample #menu .selected{font-weight:600}
+.sample .panel{padding:20px;max-height:none;overflow-wrap:anywhere}
+.sample dialog.panel{width:min(540px,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;margin:auto}
+.sample dialog::backdrop{background:#12102299;backdrop-filter:blur(4px)}
+.panel .top,.panel .contact,.panel .choice,.panel .copy{display:flex;align-items:center;gap:12px}
+.panel .top{justify-content:space-between;margin-bottom:12px}
+.panel h3{font-size:21px;font-weight:700;line-height:1.2}
+.sample .panel button{color:inherit;cursor:pointer;border-radius:10px;font:inherit}
+.sample svg{width:20px;height:20px;flex-shrink:0}
+.panel .dismiss{padding:10px;flex:none}
+.sample .panel .choice,.sample .panel .copy{border:1px solid var(--k-line);padding:12px;text-align:left;width:100%}
+.choice+.choice{margin-top:10px}
+.panel .choice svg:first-child,.panel .copy svg,.contact svg{color:var(--k-ac)}
+.choice svg:last-child{margin-left:auto;width:17px}
+.panel strong{font-weight:650}
+.panel small{display:block;color:var(--k-mute);font-size:14px;margin-top:3px}
+.sample .panel .contact{margin:8px auto -8px;justify-content:center;min-height:42px;font-size:15px;color:var(--k-mute);padding:6px;max-width:100%}
+.sample .panel .copy{justify-content:center;margin-top:14px;font-weight:600}
+.sample :focus-visible{outline:2px solid var(--k-ac)!important;outline-offset:2px}
+.panel pre{white-space:pre-wrap;font:15px/1.4 var(--pp-ui-font);margin:12px 0;user-select:text}
+.panel [role=status]:not(:empty){text-align:center;font-size:14px;margin-top:10px;color:var(--k-ac)}
+#note{padding-bottom:25px}
+@media(max-width:760px){
+ .pair{display:flex;flex-direction:column-reverse;max-width:540px;margin-top:18px}
+ .sample .kit{padding:0 12px}
+ .sample .panel{padding:14px}
+ .sample .panel .choice{gap:9px;padding:10px}
+ .panel h3{font-size:19px}
+ .sample .bar{gap:7px}
+}
+.sample #menu{border-radius:16px}
+.sample .panel{border-radius:20px}
