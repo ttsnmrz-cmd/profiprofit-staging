@@ -1,4 +1,4 @@
-// UI Kit only. All data below is synthetic. No external handlers or API calls.
+// UI Kit only. All data below is synthetic. Only an explicit click opens a local mail draft.
 const address = 'profiprofit.com@gmail.com'
 const copy = {
  RU: {
@@ -11,10 +11,18 @@ const copy = {
    ['Предложить идею','Расскажите, чего вам не хватает']
   ],
   problem:'Сообщение о проблеме', idea:'Предложение по улучшению',
-  report:'Что произошло?\n\nЧто вы ожидали увидеть?\n\nКак воспроизвести проблему?\n\n---\nТехническая информация:\nВерсия приложения: 1.0.0 (демо)\nРаздел: Материалы\nБраузер и устройство: Chrome, компьютер\nЯзык интерфейса: русский',
-  suggest:'Что вы хотели бы улучшить или добавить?\n\nКак это помогло бы вам в работе?',
-  email:'Скопировать адрес', text:'Скопировать текст обращения', done:'Скопировано', manual:'Выделите и скопируйте вручную',
-  note:'Макет на тестовых данных. Нажмите на пункт меню, чтобы открыть окно. Вместо запуска почты показан черновик. Письма не отправляются.'
+  describe: "Опишите проблему",
+  propose: "Опишите идею",
+  optional: "Необязательно",
+  info: "Техническая информация добавляется автоматически",
+  text: "Копировать",
+  open: "Открыть письмо",
+  note: "Макет на тестовых данных. «Открыть письмо» создаёт черновик в вашей почте. Вы сами решаете, отправлять ли его.",
+  questions: [["Что произошло?", "Что вы ожидали увидеть?", "Как воспроизвести проблему?"], ["Что вы хотели бы улучшить или добавить?", "Как это помогло бы вам в работе?"]],
+  tech: "Техническая информация:\nВерсия приложения: 1.0.0 (демо)\nРаздел: Материалы\nБраузер и устройство: Chrome, компьютер\nЯзык интерфейса: русский",
+  email: "Скопировать адрес",
+  done: "Скопировано",
+  manual: "Выделите и скопируйте вручную"
  },
  EN: {
   menu:'Avatar menu', profile:'My profile', dark:'Dark theme', light:'Light theme', logout:'Sign out',
@@ -26,10 +34,18 @@ const copy = {
    ['Suggest an idea','Tell us what you’d like to see']
   ],
   problem:'Problem report', idea:'Suggestion for improvement',
-  report:'What happened?\n\nWhat did you expect to see?\n\nHow can we reproduce the problem?\n\n---\nTechnical information:\nApp version: 1.0.0 (demo)\nSection: Materials\nBrowser and device: Chrome, desktop\nInterface language: English',
-  suggest:'What would you like to improve or add?\n\nHow would it help you in your work?',
-  email:'Copy email address', text:'Copy message text', done:'Copied', manual:'Select and copy manually',
-  note:'Sample data. Select the help menu item to open the dialog. Draft previews replace the email app in this demo. No emails are sent.'
+  describe: "Describe the problem",
+  propose: "Describe your idea",
+  optional: "Optional",
+  info: "Technical information is added automatically",
+  text: "Copy",
+  open: "Open email",
+  note: "Sample data. “Open email” opens a draft in your email app. You decide whether to send it.",
+  questions: [["What happened?", "What did you expect to see?", "How can we reproduce the problem?"], ["What would you like to improve or add?", "How would it help you in your work?"]],
+  tech: "Technical information:\nApp version: 1.0.0 (demo)\nSection: Materials\nBrowser and device: Chrome, desktop\nInterface language: English",
+  email: "Copy email address",
+  done: "Copied",
+  manual: "Select and copy manually"
  },
  PL: {
   menu:'Menu profilowe', profile:'Mój profil', dark:'Ciemny motyw', light:'Jasny motyw', logout:'Wyloguj się',
@@ -41,10 +57,18 @@ const copy = {
    ['Zaproponuj pomysł','Powiedz nam, czego Ci brakuje']
   ],
   problem:'Zgłoszenie problemu', idea:'Propozycja ulepszenia',
-  report:'Co się stało?\n\nJaki był oczekiwany rezultat?\n\nJak odtworzyć problem?\n\n---\nInformacje techniczne:\nWersja aplikacji: 1.0.0 (demo)\nSekcja: Materiały\nPrzeglądarka i urządzenie: Chrome, komputer\nJęzyk interfejsu: polski',
-  suggest:'Co warto poprawić lub dodać?\n\nJak pomogłoby Ci to w pracy?',
-  email:'Kopiuj adres e-mail', text:'Kopiuj treść wiadomości', done:'Skopiowano', manual:'Zaznacz i skopiuj ręcznie',
-  note:'Przykładowe dane. Wybierz pomoc z menu, aby otworzyć okno. Zamiast aplikacji pocztowej pojawi się podgląd wiadomości. Demo nie wysyła e-maili.'
+  describe: "Opisz problem",
+  propose: "Opisz swój pomysł",
+  optional: "Opcjonalnie",
+  info: "Informacje techniczne są dodawane automatycznie",
+  text: "Kopiuj",
+  open: "Otwórz e-mail",
+  note: "Dane przykładowe. „Otwórz e-mail” otwiera wersję roboczą w programie pocztowym. Ty decydujesz o wysyłce.",
+  questions: [["Co się stało?", "Jaki był oczekiwany rezultat?", "Jak odtworzyć problem?"], ["Co warto poprawić lub dodać?", "Jak pomogłoby Ci to w pracy?"]],
+  tech: "Informacje techniczne:\nWersja aplikacji: 1.0.0 (demo)\nSekcja: Materiały\nPrzeglądarka i urządzenie: Chrome, komputer\nJęzyk interfejsu: polski",
+  email: "Kopiuj adres e-mail",
+  done: "Skopiowano",
+  manual: "Zaznacz i skopiuj ręcznie"
  }
 }
 const excerpts = {
@@ -62,6 +86,7 @@ const excerpts = {
   ]
 }
 const shapes = {
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5m0-9v.4',
  book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4 M12 17h.01',
  bug:'M6 13a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0z M9 7V6a3 3 0 0 1 6 0v1M8 3l2 2m6-2-2 2M3 9l3 2m12 0 3-2M3 14h3m12 0h3M3 20l4-3m10 0 4 3M12 13v8',
@@ -83,8 +108,8 @@ root.dataset.theme=params.get('theme')==='dark'?'dark':'light'
 let t
 function panel(el, index=-1){
  const home=index===-1, mail=index>=2
- const title=home?t.title:mail?'ProfiProfit — '+(index===2?t.problem:t.idea):t.items[index][0]
- const body=home?'':mail?(index===2?t.report:t.suggest):excerpts[lang.value][index]
+ const title=home?t.title:t.items[index][0]
+
  const rows=t.items.map(([label,sub],i)=>`
   <button class="choice" data-row="${i}">${icon(['book','help','bug','bulb'][i])}
    <span><strong>${label}</strong><small>${sub}</small></span>${icon('next')}
@@ -92,12 +117,12 @@ function panel(el, index=-1){
  el.innerHTML=`
  <div class="top"><h3 id="${el===modal?'heading':'example'}">${title}</h3>
  <button class="dismiss" aria-label="${t.close}">${icon('close')}</button></div>
- ${home?rows:'<pre></pre>'}
- ${mail?`<button class="copy">${icon('copy')}${t.text}</button>`:''}
- ${!home?`<button class="contact back">← ${t.back}</button>`:''}
+ ${home?rows:mail?draftMarkup(index):'<pre></pre>'}
+ ${!home&&!mail?`<button class="contact back">← ${t.back}</button>`:''}
  ${home||mail?`<button class="contact email" title="${t.email}" aria-label="${t.email} · ${address}"><span>${address}</span>${icon('copy')}</button>`:''}
  <div role="status"></div>`
- if(!home) el.querySelector('pre').textContent=body
+ if(mail) bindDraft(el,index)
+ else if(!home) el.querySelector('pre').textContent=excerpts[lang.value][index]
  el.querySelector('.dismiss').onclick=()=>{
   if(el===modal) modal.close()
   else {el.hidden=true; $('#modalLabel').hidden=true; $('#trigger').focus()}
@@ -105,17 +130,68 @@ function panel(el, index=-1){
  el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>openPanel(Number(b.dataset.row)))
  const back=el.querySelector('.back')
  if(back) back.onclick=()=>{openPanel(); modal.querySelectorAll('.choice')[index].focus()}
- for(const b of el.querySelectorAll('.email,.copy')) b.onclick=async()=>{
-  const isEmail=b.classList.contains('email')
-  try {
-   await navigator.clipboard.writeText(isEmail?address:title+'\n\n'+body)
-   el.querySelector('[role=status]').textContent=t.done
-  } catch {
-   window.getSelection().selectAllChildren(isEmail?b.querySelector('span'):el.querySelector('pre'))
-   el.querySelector('[role=status]').textContent=t.manual
-  }
+ const contact=el.querySelector('.email')
+ if(contact) contact.onclick=()=>copyText(el,address)
+}
+async function copyText(el,value){
+ const status=el.querySelector('[role=status]')
+ try {
+  await navigator.clipboard.writeText(value)
+  status.textContent=t.done
+ } catch {
+  status.textContent=t.manual
+  const fallback=document.createElement('textarea')
+  fallback.readOnly=true
+  fallback.value=value
+  fallback.setAttribute('aria-label',t.manual)
+  status.append(fallback)
+  fallback.focus()
+  fallback.select()
  }
 }
+function draftMarkup(index){
+ const placeholder=index===2?t.describe:t.propose
+ return `<form autocomplete="off">
+  ${t.questions[index-2].map((q,i)=>`<label>${q}${i?'':' *'}
+    <textarea rows="${i?2:3}" ${i?'':'required'} placeholder="${i?t.optional:placeholder}"></textarea>
+   </label>`).join('')}
+  <details><summary>${icon('info')}${t.info}${icon('next')}</summary><pre>${t.tech}</pre></details>
+  <div class="actions">
+   <button type="button" class="back">← ${t.back}</button>
+   <button type="button" class="copy" disabled>${icon('copy')}${t.text}</button>
+   <button type="submit" class="compose" disabled>${t.open}</button>
+  </div>
+ </form>`
+}
+function bindDraft(el,index){
+ const form=el.querySelector('form')
+ const fields=[...form.querySelectorAll('textarea')]
+ const subject='ProfiProfit — '+(index===2?t.problem:t.idea)
+ const copyButton=form.querySelector('.copy')
+ const compose=form.querySelector('.compose')
+ function body(){
+  const answers=fields.map((field,i)=>{
+   const value=field.value.trim()
+   return value?t.questions[index-2][i]+'\n'+value:''
+  }).filter(Boolean)
+  return [...answers,'---\n'+t.tech].join('\n\n')
+ }
+ form.oninput=()=>{
+  copyButton.disabled=compose.disabled=!fields[0].value.trim()
+  el.querySelector('[role=status]').replaceChildren()
+ }
+ copyButton.onclick=()=>copyText(el,subject+'\n\n'+body())
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(!fields[0].value.trim()) return
+  const link=document.createElement('a')
+  link.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body().replaceAll('\n','\r\n'))
+  form.append(link)
+  link.click()
+  link.remove()
+ }
+}
+modal.onclose=()=>modal.replaceChildren()
 function openPanel(i){
  panel(modal,i)
  if(!modal.open)modal.showModal()
@@ -147,3 +223,5 @@ function toggle(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
 $('#mode').onclick=toggle
 lang.onchange=render
 render()
+if(params.get('form')==='problem') openPanel(2)
+if(params.get('form')==='idea') openPanel(3)
