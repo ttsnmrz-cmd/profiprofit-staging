@@ -66,3 +66,14 @@
  .sample .panel .actions .back{grid-column:1/-1;min-height:32px;padding:0}
  .panel .actions svg{width:16px}
 }
+.panel .simulation{margin:-8px 0 12px;color:var(--k-ac);font-weight:600}
+.panel .delivery:not(.error){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.panel .delivery.error:not(:empty){font-size:15px;margin-top:12px;color:#ac3138}
+[data-theme=dark] .panel .delivery.error:not(:empty){color:#ffb1b1}
+.sample .panel .actions .compose.success{opacity:1;background:#e1f5ea;color:#146b43}
+[data-theme=dark] .sample .panel .actions .compose.success{background:#203e34;color:#98efbd}
+@media(max-width:500px){
+ .panel .actions{grid-template-columns:1fr}
+ .sample .panel .actions .compose{grid-row:1}
+ .sample .panel .actions .back{grid-row:3;justify-self:center;margin:auto}
+}

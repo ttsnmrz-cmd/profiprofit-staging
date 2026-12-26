@@ -1,4 +1,4 @@
-// UI Kit only. All data below is synthetic. Only an explicit click opens a local mail draft.
+// UI Kit only. All data below is synthetic. Simulated responses only. Never connect this public demo to a bot.
 const address = 'profiprofit.com@gmail.com'
 const copy = {
  RU: {
@@ -16,8 +16,13 @@ const copy = {
   optional: "Необязательно",
   info: "Техническая информация добавляется автоматически",
   text: "Копировать",
-  open: "Открыть письмо",
-  note: "Макет на тестовых данных. «Открыть письмо» создаёт черновик в вашей почте. Вы сами решаете, отправлять ли его.",
+  send: "Отправить в поддержку",
+  sending: "Отправляем…",
+  sent: "Отправлено",
+  failed: "Не удалось подтвердить отправку. Попробуйте ещё раз или скопируйте обращение.",
+  demo: "Демо · без отправки",
+  failureDemo: "Демо · первая попытка с ошибкой",
+  note: "Макет на тестовых данных. Ответ Telegram имитируется. Обращения никуда не отправляются.",
   questions: [["Что произошло?", "Что вы ожидали увидеть?", "Как воспроизвести проблему?"], ["Что вы хотели бы улучшить или добавить?", "Как это помогло бы вам в работе?"]],
   tech: "Техническая информация:\nВерсия приложения: 1.0.0 (демо)\nРаздел: Материалы\nБраузер и устройство: Chrome, компьютер\nЯзык интерфейса: русский",
   email: "Скопировать адрес",
@@ -39,8 +44,13 @@ const copy = {
   optional: "Optional",
   info: "Technical information is added automatically",
   text: "Copy",
-  open: "Open email",
-  note: "Sample data. “Open email” opens a draft in your email app. You decide whether to send it.",
+  send: "Send to support",
+  sending: "Sending…",
+  sent: "Sent",
+  failed: "Delivery could not be confirmed. Try again or copy your message.",
+  demo: "Demo · no delivery",
+  failureDemo: "Demo · first attempt fails",
+  note: "Sample data. Telegram responses are simulated. No messages are sent.",
   questions: [["What happened?", "What did you expect to see?", "How can we reproduce the problem?"], ["What would you like to improve or add?", "How would it help you in your work?"]],
   tech: "Technical information:\nApp version: 1.0.0 (demo)\nSection: Materials\nBrowser and device: Chrome, desktop\nInterface language: English",
   email: "Copy email address",
@@ -62,8 +72,13 @@ const copy = {
   optional: "Opcjonalnie",
   info: "Informacje techniczne są dodawane automatycznie",
   text: "Kopiuj",
-  open: "Otwórz e-mail",
-  note: "Dane przykładowe. „Otwórz e-mail” otwiera wersję roboczą w programie pocztowym. Ty decydujesz o wysyłce.",
+  send: "Wyślij do pomocy technicznej",
+  sending: "Wysyłanie…",
+  sent: "Wysłano",
+  failed: "Nie udało się potwierdzić wysyłki. Spróbuj ponownie lub skopiuj wiadomość.",
+  demo: "Demo · bez wysyłki",
+  failureDemo: "Demo · pierwsza próba nieudana",
+  note: "Dane przykładowe. Odpowiedzi Telegrama są symulowane. Wiadomości nie są wysyłane.",
   questions: [["Co się stało?", "Jaki był oczekiwany rezultat?", "Jak odtworzyć problem?"], ["Co warto poprawić lub dodać?", "Jak pomogłoby Ci to w pracy?"]],
   tech: "Informacje techniczne:\nWersja aplikacji: 1.0.0 (demo)\nSekcja: Materiały\nPrzeglądarka i urządzenie: Chrome, komputer\nJęzyk interfejsu: polski",
   email: "Kopiuj adres e-mail",
@@ -149,17 +164,25 @@ async function copyText(el,value){
   fallback.select()
  }
 }
+const simulateFailure=params.get('result')==='error'
+function demoReply(fail){
+ return new Promise(resolve=>setTimeout(()=>resolve(fail
+  ? {ok:false}
+  : {ok:true,result:{message_id:1}}),900))
+}
 function draftMarkup(index){
  const placeholder=index===2?t.describe:t.propose
  return `<form autocomplete="off">
+  <small class="simulation">${simulateFailure?t.failureDemo:t.demo}</small>
   ${t.questions[index-2].map((q,i)=>`<label>${q}${i?'':' *'}
     <textarea rows="${i?2:3}" ${i?'':'required'} placeholder="${i?t.optional:placeholder}"></textarea>
    </label>`).join('')}
   <details><summary>${icon('info')}${t.info}${icon('next')}</summary><pre>${t.tech}</pre></details>
+  <div class="delivery" aria-live="polite"></div>
   <div class="actions">
    <button type="button" class="back">← ${t.back}</button>
    <button type="button" class="copy" disabled>${icon('copy')}${t.text}</button>
-   <button type="submit" class="compose" disabled>${t.open}</button>
+   <button type="submit" class="compose" disabled>${t.send}</button>
   </div>
  </form>`
 }
@@ -168,7 +191,7 @@ function bindDraft(el,index){
  const fields=[...form.querySelectorAll('textarea')]
  const subject='ProfiProfit — '+(index===2?t.problem:t.idea)
  const copyButton=form.querySelector('.copy')
- const compose=form.querySelector('.compose')
+ const sendButton=form.querySelector('.compose')
  function body(){
   const answers=fields.map((field,i)=>{
    const value=field.value.trim()
@@ -176,19 +199,40 @@ function bindDraft(el,index){
   }).filter(Boolean)
   return [...answers,'---\n'+t.tech].join('\n\n')
  }
+ const delivery=form.querySelector('.delivery')
+ let pending=false, sent=false, failNext=simulateFailure
+ function refresh(){
+  const empty=!fields[0].value.trim()
+  copyButton.disabled=empty
+  sendButton.disabled=empty||pending||sent
+  sendButton.textContent=pending?t.sending:sent?'✓ '+t.sent:t.send
+  sendButton.classList.toggle('success',sent)
+  fields.forEach(field=>field.readOnly=pending)
+  form.querySelector('.back').disabled=pending
+ }
  form.oninput=()=>{
-  copyButton.disabled=compose.disabled=!fields[0].value.trim()
+  sent=false
+  delivery.textContent=''
   el.querySelector('[role=status]').replaceChildren()
+  refresh()
  }
  copyButton.onclick=()=>copyText(el,subject+'\n\n'+body())
- form.onsubmit=e=>{
+ form.onsubmit=async e=>{
   e.preventDefault()
-  if(!fields[0].value.trim()) return
-  const link=document.createElement('a')
-  link.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body().replaceAll('\n','\r\n'))
-  form.append(link)
-  link.click()
-  link.remove()
+  if(pending||sent||!fields[0].value.trim()) return
+  pending=true
+  delivery.classList.remove('error')
+  delivery.textContent=t.sending
+  el.querySelector('[role=status]').replaceChildren()
+  refresh()
+  const reply=await demoReply(failNext)
+  if(!form.isConnected) return
+  failNext=false
+  pending=false
+  sent=reply.ok===true && Number.isInteger(reply.result?.message_id)
+  delivery.textContent=sent?t.sent:t.failed
+  delivery.classList.toggle('error',!sent)
+  refresh()
  }
 }
 modal.onclose=()=>modal.replaceChildren()
