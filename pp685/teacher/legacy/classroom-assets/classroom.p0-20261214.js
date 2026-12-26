@@ -1,0 +1,1 @@
+// No live classroom in this isolated staging fixture.
