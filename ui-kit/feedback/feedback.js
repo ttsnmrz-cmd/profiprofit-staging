@@ -185,20 +185,20 @@ function draftMarkup(index){
  return `<form autocomplete="off">
   <small class="simulation">${simulateFailure?t.failureDemo:t.demo}</small>
   ${t.questions[index-2].map((q,i)=>`<label>${q}${i?'':' *'}
-    <textarea rows="${i?2:3}" ${i?'':'required'} placeholder="${i?t.optional:placeholder}"></textarea>
+    <textarea class="pp-inset-scroll" rows="${i?2:3}" ${i?'':'required'} placeholder="${i?t.optional:placeholder}"></textarea>
    </label>`).join('')}
   <label>${t.replyEmail}
    <input type="email" placeholder="${t.optional}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254">
   </label>
   <label class="optin"><input type="checkbox"> ${t.info}</label>
   <details><summary>${icon('info')}${t.inspect}${icon('next')}</summary><pre>${t.tech}</pre></details>
+  <small id="privacy">${t.notice}</small>
   <div class="delivery" aria-live="polite"></div>
   <div class="actions">
    <button type="button" class="back">← ${t.back}</button>
    <button type="button" class="copy" disabled>${icon('copy')}${t.text}</button>
    <button type="submit" aria-describedby="privacy" class="compose" disabled>${t.send}</button>
   </div>
-  <small id="privacy">${t.notice}</small>
  </form>`
 }
 function bindDraft(el,index){
