@@ -77,3 +77,18 @@
  .sample .panel .actions .compose{grid-row:1}
  .sample .panel .actions .back{grid-row:3;justify-self:center;margin:auto}
 }
+.sample .panel input[type=email]{
+ display:block;width:100%;margin-top:6px;padding:9px 12px;
+ font:400 16px/1.35 var(--pp-ui-font);background:var(--k-card);color:var(--k-ink);
+ border:1px solid var(--k-line);border-radius:10px
+}
+.panel .optin{display:flex;align-items:center;gap:9px;cursor:pointer;margin:0 0 6px;min-height:32px}
+.panel .optin input{flex:none;width:18px;height:18px;accent-color:var(--k-ac);margin:0}
+.panel #privacy{margin-top:10px;line-height:1.35}
+.panel form details summary{padding:8px 10px}
+.panel form .actions{margin-top:12px;padding-top:12px}
+@media(max-width:500px){
+ .panel form .actions{grid-template-columns:1fr 1.4fr}
+ .sample .panel form .actions .compose{grid-column:1/-1}
+ .sample .panel form .actions .back{grid-row:2;margin:0 auto 0 0}
+}

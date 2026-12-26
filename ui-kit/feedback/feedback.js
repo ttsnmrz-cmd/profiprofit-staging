@@ -14,7 +14,10 @@ const copy = {
   describe: "Опишите проблему",
   propose: "Опишите идею",
   optional: "Необязательно",
-  info: "Техническая информация добавляется автоматически",
+  replyEmail: "Email для ответа",
+  info: "Добавить техническую информацию",
+  inspect: "Состав данных",
+  notice: "Обращение и указанный вами email будут отправлены в поддержку через Telegram. Не указывайте данные учеников.",
   text: "Копировать",
   send: "Отправить в поддержку",
   sending: "Отправляем…",
@@ -42,7 +45,10 @@ const copy = {
   describe: "Describe the problem",
   propose: "Describe your idea",
   optional: "Optional",
-  info: "Technical information is added automatically",
+  replyEmail: "Reply email",
+  info: "Include technical information",
+  inspect: "View details",
+  notice: "Your message and any email address you provide will be sent to support via Telegram. Do not include student data.",
   text: "Copy",
   send: "Send to support",
   sending: "Sending…",
@@ -70,7 +76,10 @@ const copy = {
   describe: "Opisz problem",
   propose: "Opisz swój pomysł",
   optional: "Opcjonalnie",
-  info: "Informacje techniczne są dodawane automatycznie",
+  replyEmail: "Adres e-mail do odpowiedzi",
+  info: "Dołącz informacje techniczne",
+  inspect: "Pokaż dane",
+  notice: "Zgłoszenie i podany adres e-mail zostaną wysłane do zespołu pomocy przez Telegram. Nie podawaj danych uczniów.",
   text: "Kopiuj",
   send: "Wyślij do pomocy technicznej",
   sending: "Wysyłanie…",
@@ -165,7 +174,8 @@ async function copyText(el,value){
  }
 }
 const simulateFailure=params.get('result')==='error'
-function demoReply(fail){
+function demoReply(fail,message){
+ if(!message) return Promise.resolve({ok:false})
  return new Promise(resolve=>setTimeout(()=>resolve(fail
   ? {ok:false}
   : {ok:true,result:{message_id:1}}),900))
@@ -177,13 +187,18 @@ function draftMarkup(index){
   ${t.questions[index-2].map((q,i)=>`<label>${q}${i?'':' *'}
     <textarea rows="${i?2:3}" ${i?'':'required'} placeholder="${i?t.optional:placeholder}"></textarea>
    </label>`).join('')}
-  <details><summary>${icon('info')}${t.info}${icon('next')}</summary><pre>${t.tech}</pre></details>
+  <label>${t.replyEmail}
+   <input type="email" placeholder="${t.optional}" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254">
+  </label>
+  <label class="optin"><input type="checkbox"> ${t.info}</label>
+  <details><summary>${icon('info')}${t.inspect}${icon('next')}</summary><pre>${t.tech}</pre></details>
   <div class="delivery" aria-live="polite"></div>
   <div class="actions">
    <button type="button" class="back">← ${t.back}</button>
    <button type="button" class="copy" disabled>${icon('copy')}${t.text}</button>
-   <button type="submit" class="compose" disabled>${t.send}</button>
+   <button type="submit" aria-describedby="privacy" class="compose" disabled>${t.send}</button>
   </div>
+  <small id="privacy">${t.notice}</small>
  </form>`
 }
 function bindDraft(el,index){
@@ -192,12 +207,16 @@ function bindDraft(el,index){
  const subject='ProfiProfit — '+(index===2?t.problem:t.idea)
  const copyButton=form.querySelector('.copy')
  const sendButton=form.querySelector('.compose')
+ const email=form.querySelector('input[type=email]')
+ const tech=form.querySelector('input[type=checkbox]')
  function body(){
   const answers=fields.map((field,i)=>{
    const value=field.value.trim()
    return value?t.questions[index-2][i]+'\n'+value:''
   }).filter(Boolean)
-  return [...answers,'---\n'+t.tech].join('\n\n')
+  if(email.value.trim()) answers.push(t.replyEmail+': '+email.value.trim())
+  if(tech.checked) answers.push('---\n'+t.tech)
+  return answers.join('\n\n')
  }
  const delivery=form.querySelector('.delivery')
  let pending=false, sent=false, failNext=simulateFailure
@@ -207,6 +226,8 @@ function bindDraft(el,index){
   sendButton.disabled=empty||pending||sent
   sendButton.textContent=pending?t.sending:sent?'✓ '+t.sent:t.send
   sendButton.classList.toggle('success',sent)
+  email.readOnly=pending
+  tech.disabled=pending
   fields.forEach(field=>field.readOnly=pending)
   form.querySelector('.back').disabled=pending
  }
@@ -225,7 +246,7 @@ function bindDraft(el,index){
   delivery.textContent=t.sending
   el.querySelector('[role=status]').replaceChildren()
   refresh()
-  const reply=await demoReply(failNext)
+  const reply=await demoReply(failNext,subject+'\n\n'+body())
   if(!form.isConnected) return
   failNext=false
   pending=false
