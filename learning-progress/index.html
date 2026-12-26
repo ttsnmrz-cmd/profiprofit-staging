@@ -21,7 +21,7 @@ button{color:inherit;background:transparent;border:0;cursor:pointer}h1,h2,h3,p{m
 <button class="primary-btn" style="border-radius:8px;padding:6px 12px" aria-label="Theme" id="theme" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">☀ / ☾</button>
 </div><div id="native-student-detail" class="app-card native-student-detail"></div>
 </section>
-<button style="display:none" data-native-tab="materials" onclick="materials()"></button><section id="materials" hidden><button onclick="location.reload()">← Learning progress</button><div id="classroom-materials-root"></div></section></main></div>
+<button style="display:none" data-native-tab="materials" onclick="materials()"></button><section id="materials" hidden><button onclick="location.search=location.search.replace(/catalog=[^&]*/,'')">← Learning progress</button><div id="classroom-materials-root"></div></section></main></div>
 
 <script src="classroom.js"></script><script src="legacy/js/i18n.js"></script>
 <script src="legacy/js/payment-creation.js"></script>
@@ -104,4 +104,8 @@ function change(){
  }
 }
 change();
+if(opts.get('catalog')){ const obs=new MutationObserver(()=>{
+ const btn=document.querySelector('.pp-diagnostic-progress .pp-list-state button');
+ if(btn){obs.disconnect();btn.click()}
+});obs.observe(document.body,{subtree:true,childList:true})}
 </script>
