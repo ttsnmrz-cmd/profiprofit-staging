@@ -18,13 +18,14 @@ const buttons=tabs.map((key,i)=>{
   const index={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];
   if(index!==undefined){e.preventDefault();buttons[index].focus();select(index)}
  };
- $('.pp-tab-strip').append(b);
+ $('.pp-settings-tabs').append(b);
  return b;
 });
 let current=3;
 function select(index){
  current=index;
  buttons.forEach((b,i)=>{
+  b.classList.toggle('is-active',i===index);
   b.tabIndex=i===index?0:-1;
   b.setAttribute('aria-selected',i===index);
   b.textContent=label(tabs[i]);
@@ -44,7 +45,14 @@ $('#theme').onclick=e=>{
  root.dataset.theme=dark?'dark':'light';
  e.target.textContent=dark?'Светлая тема':'Тёмная тема';
 };
+$('#attention').onchange=e=>{
+ if(e.target.value)buttons[2].dataset.planAttention=e.target.value;
+ else delete buttons[2].dataset.planAttention;
+};
 $('#wall').onchange=()=>{
+ const enabled=$('#wall').selectedIndex<pictures.length;
+ root.toggleAttribute('data-pp-teacher-wallpaper',enabled);
+ if(!enabled){$('#teacher-app').style.setProperty('background-image','none','important');return}
  $('#teacher-app').style.setProperty('background-image','url("../../pp416/wallpapers/'+pictures[$('#wall').selectedIndex]+'.png")','important');
 };
 $('#wall').onchange();select(current);

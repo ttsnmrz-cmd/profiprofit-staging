@@ -18,14 +18,15 @@ aside{display:block;line-height:1.55}aside p{margin:6px 0}
 </style></head>
 <body><header><a href="../">‹ ProfiProfit UI Kit</a>
 <select id="lang" aria-label="Язык"><option>RU</option><option>EN</option><option>PL</option></select>
-<select id="wall" aria-label="Обои"><option>Лаванда</option><option>Космос</option><option>Индиго</option></select>
+<select id="wall" aria-label="Обои"><option>Лаванда</option><option>Космос</option><option>Индиго</option><option>Без обоев</option></select>
+<select id="attention" aria-label="Индикатор"><option value="">Норма</option><option value="warning">Предупреждение</option><option value="critical">Критично</option></select>
 <button id="theme">Тёмная тема</button></header>
-<main id="teacher-app"><div id="tab-settings">
-<div role="tablist" aria-label="Вкладки" class="pp-tab-strip pp-settings-tabs"></div>
+<main id="teacher-app"><div id="teacher-main"><div id="tab-settings">
+<div role="tablist" aria-label="Вкладки" class="native-detail-tabs pp-settings-tabs"></div>
 <div id="pp-teacher-intro" data-teacher-intro="editor"><div id="panel" role="tabpanel" tabindex="0"></div></div>
-</div></main>
+</div></div></main>
 <aside><h1>Вкладки и фокус редактора</h1>
-<p>Смените обои и тему. Общая подложка остаётся непрозрачной. Ширина вкладок зависит от текста, выбранная вкладка выделена фиолетовым. Для переключения используйте ← и →.</p>
+<p>Смените обои и тему. Единая подложка совпадает со страницей «Ученики». Ширина вкладок зависит от текста, выбранная вкладка выделена заливкой и нижней линией. Для переключения используйте ← и →.</p>
 <p>Поставьте курсор в текст и нажмите Shift + Tab. Рамка охватывает всё поле, а у выбранного инструмента есть собственный контур. Ввод остаётся только на этой странице.</p></aside>
 <script src="messages.js"></script><script src="intro-card.js"></script><script src="intro-rich.js"></script><script src="fields.js"></script>
 </body></html>
