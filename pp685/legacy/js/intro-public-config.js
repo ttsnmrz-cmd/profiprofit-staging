@@ -1,0 +1,1 @@
+window.ppIntroConfig={endpoint:'../card.json'};
