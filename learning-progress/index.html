@@ -108,7 +108,7 @@ function change(){
  nativeSelectedStudentId="1";
  switchNativeStudentTab('progress');
  if(viewBox.value==='filtered'){
-  ob=new MutationObserver(()=>{const input=document.querySelector('.pp-diagnostic-hide-completed input');if(input){ob.disconnect();input.click()}});
+  ob=new MutationObserver(()=>{const input=document.querySelector('.pp-diagnostic-hide-completed');if(input){ob.disconnect();input.click()}});
   ob.observe(document.querySelector('#native-student-detail'),{subtree:true,childList:true});
  }
 }
