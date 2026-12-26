@@ -64,11 +64,20 @@ viewBox.value=opts.get('state')||'empty';
 document.documentElement.dataset.theme=opts.get('theme')||'light';
 const done={id:'a',title:'Present Simple',attemptNumber:1,assignedAt:'2026-12-10',status:'completed',completedAt:'2026-12-12',stats:{correct:4,total:5,manual:0,incorrect:1,unanswered:0},topics:[],units:[]}
 const rows=[done,...['assigned','in_progress','submitted'].map((status,i)=>({...done,id:status,status,stats:null,completedAt:null,title:['Past Simple','Reading comprehension · New Year traditions around the world','Listening'][i]}))]
+done.topics=[{id:'t1',title:'Present Simple · he, she, it',...done.stats}];
+done.units=[['She … early.','gets up'],['They … tennis.','play'],['We … at home.','work'],['I … tea.','like'],['He … to school.','go','goes']].map(([prompt,answer,key],i)=>({id:String(i),number:String(i+1),exerciseRef:1,prompt,answer,accepted:[key||answer],status:key?'incorrect':'correct',topicIds:['t1']}));
+const listening=rows.find(r=>r.status==='submitted');
+listening.units=[{id:'listen',number:'1',exerciseRef:1,prompt:'Where does Mia live?',answer:'She lives in London.',accepted:[],status:'manual',topicIds:[]}];
 window.requests=[];
 let attempt=0;
 supabaseClient.rpc=async(name,args={})=>{
  requests.push(args.p_action||name);
  if(name==='diagnostic_catalog')return {data:{materials:[],nodes:[],editable:true}};
+ if(args.p_action==='review'){
+ const correct=Object.values(args.p_payload)[0]==='correct'?1:0;
+ Object.assign(listening,{status:'completed',stats:{correct,total:1,incorrect:1-correct,manual:0,unanswered:0},units:[{...listening.units[0],status:correct?'correct':'incorrect'}]});
+ return {data:listening};
+ }
  if(args.p_action==='result')return {data:rows.find(r=>r.id===args.p_id)};
  if(args.p_action!=='history')return {data:[]};
  const state=viewBox.value,first=attempt++===0;
