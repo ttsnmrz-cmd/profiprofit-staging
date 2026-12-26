@@ -1,0 +1,78 @@
+{
+  "name": "Demo · Everyday English",
+  "properties": {
+    "audience": "all",
+    "levels": [
+      "A1",
+      "A2"
+    ],
+    "study": "English",
+    "translation": "English",
+    "tags": [
+      "Demo",
+      "Everyday English"
+    ]
+  },
+  "pairs": [
+    [
+      "meet up",
+      "",
+      "get together with someone"
+    ],
+    [
+      "bring",
+      "",
+      "take something with you to a place"
+    ],
+    [
+      "borrow",
+      "",
+      "use something and give it back later"
+    ],
+    [
+      "pick up",
+      "",
+      "go and get someone or something"
+    ],
+    [
+      "instead",
+      "",
+      "in place of something else"
+    ],
+    [
+      "change plans",
+      "",
+      "decide to do something different"
+    ],
+    [
+      "outside",
+      "",
+      "not inside a building"
+    ],
+    [
+      "on time",
+      "",
+      "at the agreed time"
+    ],
+    [
+      "nearby",
+      "",
+      "not far away"
+    ],
+    [
+      "free",
+      "",
+      "not busy"
+    ],
+    [
+      "invite",
+      "",
+      "ask someone to come along"
+    ],
+    [
+      "share",
+      "",
+      "use something together"
+    ]
+  ]
+}

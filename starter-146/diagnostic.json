@@ -1,0 +1,330 @@
+{
+  "schema": "profiprofit-diagnostic",
+  "version": 1,
+  "test": {
+    "title": "Demo · English Grammar Check — A2–B1",
+    "language": "en",
+    "explanationLanguage": "en",
+    "catalogId": "starter-grammar",
+    "difficultyId": "A2-B1",
+    "topics": [
+      {
+        "id": "past",
+        "number": "1",
+        "title": "Past simple",
+        "rule": "Use the past simple for a finished event. After did, use the base verb.",
+        "example": "We met on Friday. Did you meet Jo?",
+        "source": "ProfiProfit original"
+      },
+      {
+        "id": "comparison",
+        "number": "2",
+        "title": "Comparatives",
+        "rule": "Use a comparative before than. Short adjectives often take -er. Longer ones often take more.",
+        "example": "A tent is cheaper than a hotel.",
+        "source": "ProfiProfit original"
+      },
+      {
+        "id": "condition",
+        "number": "3",
+        "title": "First conditional",
+        "rule": "For a possible future event, use the present simple after if and will + base verb for the result.",
+        "example": "If it rains, we will stay inside.",
+        "source": "ProfiProfit original"
+      }
+    ],
+    "exercises": [
+      {
+        "id": "ex1",
+        "number": "1",
+        "prompt": "Choose the best answer for each sentence.",
+        "topicIds": [
+          "past"
+        ],
+        "units": [
+          {
+            "id": "u11",
+            "number": "1a",
+            "prompt": "Yesterday I ___ my keys on the bus.",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u110",
+                "label": "leave"
+              },
+              {
+                "id": "u111",
+                "label": "left"
+              },
+              {
+                "id": "u112",
+                "label": "have left"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u111"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          },
+          {
+            "id": "u12",
+            "number": "1b",
+            "prompt": "Who did you ___ at the market?",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u120",
+                "label": "see"
+              },
+              {
+                "id": "u121",
+                "label": "saw"
+              },
+              {
+                "id": "u122",
+                "label": "seen"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u120"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          },
+          {
+            "id": "u13",
+            "number": "1c",
+            "prompt": "The shop ___ open last Sunday.",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u130",
+                "label": "isn’t"
+              },
+              {
+                "id": "u131",
+                "label": "didn’t"
+              },
+              {
+                "id": "u132",
+                "label": "wasn’t"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u132"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "ex2",
+        "number": "2",
+        "prompt": "Choose the best answer for each sentence.",
+        "topicIds": [
+          "comparison"
+        ],
+        "units": [
+          {
+            "id": "u21",
+            "number": "2a",
+            "prompt": "My bag is ___ than yours.",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u210",
+                "label": "heavy"
+              },
+              {
+                "id": "u211",
+                "label": "heaviest"
+              },
+              {
+                "id": "u212",
+                "label": "heavier"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u212"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          },
+          {
+            "id": "u22",
+            "number": "2b",
+            "prompt": "The train is ___ comfortable than the bus.",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u220",
+                "label": "more"
+              },
+              {
+                "id": "u221",
+                "label": "most"
+              },
+              {
+                "id": "u222",
+                "label": "much"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u220"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          },
+          {
+            "id": "u23",
+            "number": "2c",
+            "prompt": "Today the weather is ___ than yesterday.",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u230",
+                "label": "best"
+              },
+              {
+                "id": "u231",
+                "label": "better"
+              },
+              {
+                "id": "u232",
+                "label": "good"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u231"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "ex3",
+        "number": "3",
+        "prompt": "Choose the best answer for each sentence.",
+        "topicIds": [
+          "condition"
+        ],
+        "units": [
+          {
+            "id": "u31",
+            "number": "3a",
+            "prompt": "If the café ___ early tonight, we’ll eat at home.",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u310",
+                "label": "closes"
+              },
+              {
+                "id": "u311",
+                "label": "will close"
+              },
+              {
+                "id": "u312",
+                "label": "closed"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u310"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          },
+          {
+            "id": "u32",
+            "number": "3b",
+            "prompt": "If I miss the last bus tonight, I ___ a taxi.",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u320",
+                "label": "took"
+              },
+              {
+                "id": "u321",
+                "label": "would take"
+              },
+              {
+                "id": "u322",
+                "label": "will take"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u322"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          },
+          {
+            "id": "u33",
+            "number": "3c",
+            "prompt": "We’ll visit the lake tomorrow if it ___ too cold.",
+            "kind": "choice",
+            "options": [
+              {
+                "id": "u330",
+                "label": "won’t be"
+              },
+              {
+                "id": "u331",
+                "label": "isn’t"
+              },
+              {
+                "id": "u332",
+                "label": "wasn’t"
+              }
+            ],
+            "key": {
+              "provenance": "AI-generated",
+              "accepted": [
+                "u331"
+              ],
+              "caseSensitive": true,
+              "ignorePunctuation": false,
+              "ignoreDiacritics": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
