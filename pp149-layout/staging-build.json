@@ -1,7 +1,7 @@
 {
   "sourceRepository": "ttsnmrz-cmd/tutor-finance",
-  "sourceSha": "2f2808354988568e21307cbcc7beee4f1a89bacf",
-  "sourceTree": "e6085f82f7afc183d1cec14d113de781f8fce156",
+  "sourceSha": "b3d8991994de8bd41dd26de023031e90d62aacd1",
+  "sourceTree": "4447a7134f53805a3068cabb45d5c1bcdb5e1a2e",
   "baseStagingSha": "eefd7a1b0275a6b55fd5478118446aadfe6f32b3",
   "supabaseProject": "ffwhgvhdrsbyqcxtwris",
   "videoEnabled": true,
@@ -11,5 +11,6 @@
     "absolute legacy asset paths",
     "material history and vocabulary route prefixes (6 references); production source unchanged",
     "password login UI matches verified staging backend (CAPTCHA not required by backend, Google disabled; no server changes)"
-  ]
+  ],
+  "productionBaseSha": "7fa2ee8e9ea42f200b0a0b1e8af9a2fb2c70689e"
 }
