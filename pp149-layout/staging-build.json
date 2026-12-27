@@ -9,6 +9,7 @@
   "stagingRoutePrefix": "/profiprofit-staging/pp149-layout",
   "stagingTransforms": [
     "absolute legacy asset paths",
-    "material history and vocabulary route prefixes (6 references); production source unchanged"
+    "material history and vocabulary route prefixes (6 references); production source unchanged",
+    "password login UI matches verified staging backend (CAPTCHA not required by backend, Google disabled; no server changes)"
   ]
 }

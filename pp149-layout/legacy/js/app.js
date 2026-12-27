@@ -1910,6 +1910,8 @@ function closeModal(id){
 }
 
 const TURNSTILE_SITE_KEY='0x4AAAAAAFWyPC9oBP3FKPXq';
+// Isolated staging only: backend password auth has CAPTCHA disabled; server checks credentials normally.
+const STAGING_PASSWORD_ONLY = location.hostname==='ttsnmrz-cmd.github.io' && location.pathname.startsWith('/profiprofit-staging/pp149-layout/') && SUPABASE_URL==='https://ffwhgvhdrsbyqcxtwris.supabase.co';
 let turnstileWidgetId=null;
 let turnstileWidgetContainerId='',turnstileWidgetAppearance='',turnstileGeneration=0;
 let turnstileRegisterToken='';
@@ -1923,6 +1925,7 @@ function renderTurnstileWidget(){
   const loginForm=document.getElementById('auth-login-form');
   const registerForm=document.getElementById('auth-register-form');
   const isRegister=registerForm&&!registerForm.classList.contains('hidden');
+  if(STAGING_PASSWORD_ONLY&&!isRegister)return;
   const containerId=isRegister?'turnstile-register-container':'turnstile-login-container';
   const container=document.getElementById(containerId);
   if(!container||(!isRegister&&(!loginForm||loginForm.classList.contains('hidden'))))return;
@@ -2133,7 +2136,7 @@ async function loginTeacher(){
     return;
   }
 
-  if(!turnstileRegisterToken){
+  if(!STAGING_PASSWORD_ONLY&&!turnstileRegisterToken){
     renderTurnstileWidget();
     errorEl.textContent='Подтвердите проверку Cloudflare и дождитесь её завершения.';
     return;
@@ -2148,7 +2151,7 @@ async function loginTeacher(){
     } = await supabaseClient.auth.signInWithPassword({
       email,
       password,
-      options:{captchaToken:turnstileRegisterToken}
+      ...(STAGING_PASSWORD_ONLY?{}:{options:{captchaToken:turnstileRegisterToken}})
     });
 
     resetTurnstileWidget();
