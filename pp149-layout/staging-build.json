@@ -5,5 +5,10 @@
   "baseStagingSha": "eefd7a1b0275a6b55fd5478118446aadfe6f32b3",
   "supabaseProject": "ffwhgvhdrsbyqcxtwris",
   "videoEnabled": true,
-  "scope": "separate visual acceptance route; existing staging backend unchanged"
+  "scope": "separate visual acceptance route; existing staging backend unchanged",
+  "stagingRoutePrefix": "/profiprofit-staging/pp149-layout",
+  "stagingTransforms": [
+    "absolute legacy asset paths",
+    "material history and vocabulary route prefixes (6 references); production source unchanged"
+  ]
 }
