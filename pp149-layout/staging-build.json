@@ -1,7 +1,7 @@
 {
   "sourceRepository": "ttsnmrz-cmd/tutor-finance",
-  "sourceSha": "3cbb415d1a895a0b10becd0a60b78925203e9599",
-  "sourceTree": "20a9e548be2781df724db8742f3c6b549131c858",
+  "sourceSha": "593bfe8121534ac037ddefaf0fa1c22a3de8fffa",
+  "sourceTree": "6603af3c7e6c19dab784beea0247a2c3849ce7b9",
   "baseStagingSha": "eefd7a1b0275a6b55fd5478118446aadfe6f32b3",
   "supabaseProject": "ffwhgvhdrsbyqcxtwris",
   "videoEnabled": true,
