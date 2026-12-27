@@ -1,0 +1,9 @@
+{
+  "sourceRepository": "ttsnmrz-cmd/tutor-finance",
+  "sourceSha": "e4e3ca17caea3f721712765831964cd88b46abf2",
+  "sourceTree": "9b87ffa3d4cc19385486ed85a5eae9a57b2ab749",
+  "baseStagingSha": "eefd7a1b0275a6b55fd5478118446aadfe6f32b3",
+  "supabaseProject": "ffwhgvhdrsbyqcxtwris",
+  "videoEnabled": true,
+  "scope": "separate visual acceptance route; existing staging backend unchanged"
+}
