@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProfiProfit · Students · Demo</title>
 <link rel="stylesheet" href="legacy/css/style.css">
-<link rel="stylesheet" href="legacy/css/classroom-redesign.css?v=rows44">
+<link rel="stylesheet" href="legacy/css/classroom-redesign.css?v=rows44list">
 <link rel="stylesheet" href="legacy/css/design-system.css?v=143">
 <style>
 *{box-sizing:border-box}body{margin:0}.hidden{display:none!important}.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
@@ -32,7 +32,7 @@ button{color:inherit;background:transparent;border:0;cursor:pointer}h1,h2,h3,p{m
 .relative{position:relative}.absolute{position:absolute}.block{display:block}.w-full{width:100%}.text-left{text-align:left}.p-2{padding:8px}.z-30{z-index:30}.bg-white{background:var(--card-bg)}.w-56{width:224px}.w-8{width:32px}.h-8{height:32px}.justify-center{justify-content:center}#student-sort-menu button{padding:6px}#teacher-header{padding:12px;gap:8px;flex-wrap:wrap;margin-bottom:12px}#teacher-header strong{font-size:23px}#teacher-header select{color:inherit;background:var(--card-bg)}#teacher-app{padding:12px}button{font:inherit}
 </style>
 <body>
-<div id="teacher-app"><header id="teacher-header" class="app-card flex items-center justify-between"><strong>ProfiProfit</strong><div class="flex items-center" style="gap:10px"><small>DEMO</small><select aria-label="Language" onchange="setLanguage(this.value)"><option>ru</option><option>en</option><option>pl</option></select><button onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'" aria-label="Theme">☀ / ☾</button></div></header><div class="native-layout sidebar-collapsed">
+<div id="teacher-app"><header id="teacher-header" class="app-card flex items-center justify-between"><strong>ProfiProfit</strong><div class="flex items-center" style="gap:10px"><a style="color:inherit" href="groups.html">Словарь</a><select aria-label="Language" onchange="setLanguage(this.value)"><option>ru</option><option>en</option><option>pl</option></select><button onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'" aria-label="Theme">☀ / ☾</button></div></header><div class="native-layout sidebar-collapsed">
 <aside class="native-sidebar">
 <button type="button" class="native-sidebar-toggle" aria-label="Свернуть или развернуть меню" onclick="this.parentElement.parentElement.classList.toggle('sidebar-collapsed')">☰</button>
 <a href="#native-student-detail" class="native-nav-text">Карточка ученика</a>
