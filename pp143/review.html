@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домашние задания · #143</title>
+<link rel="stylesheet" href="legacy/css/style.css">
+<link rel="stylesheet" href="legacy/css/classroom-redesign.css?v=143">
+<link rel="stylesheet" href="legacy/css/design-system.css?v=143">
+<link rel="stylesheet" href="legacy/classroom-assets/classroom.css">
+<style>
+*{box-sizing:border-box}body{margin:0}.hidden{display:none!important}.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.flex-1{flex:1}.min-w-0{min-width:0}.mb-2{margin-bottom:8px}.font-semibold{font-weight:600}.font-bold{font-weight:700}
+button{color:inherit;background:transparent;border:0;cursor:pointer}h1,h2,h3,p{margin:0}.native-student-detail{padding:16px}
+@media(max-width:768px){
+#teacher-app .native-layout,#teacher-app .native-layout.sidebar-collapsed{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+#teacher-app .native-layout>.native-sidebar{display:none!important}
+#teacher-app #tab-students,#teacher-app #tab-students .native-students-grid,#teacher-app #native-student-detail,#teacher-app #tab-students .native-students-panel{min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#teacher-app #tab-students .native-students-grid{grid-template-columns:minmax(0,1fr)!important}
+#teacher-app #native-student-detail{padding:14px!important}
+#teacher-app #native-student-detail .native-detail-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;width:100%!important;min-width:0!important}
+#teacher-app #native-student-detail .native-detail-tabs button{min-width:0!important;width:100%!important;padding:10px 4px!important;white-space:normal!important;font-size:13px!important;overflow-wrap:anywhere}
+#teacher-app #native-student-detail .native-student-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#teacher-app #native-student-detail .native-student-stats>div{min-width:0!important;padding:10px!important}
+#teacher-app #native-student-detail .native-student-stats strong{font-size:clamp(14px,4vw,18px)!important;overflow-wrap:anywhere;white-space:normal!important}
+#teacher-app #native-student-detail :is(.native-detail-body,.native-history-scroll,.native-overview-section,.native-student-identity){min-width:0!important;max-width:100%!important}
+#teacher-app #native-student-detail :is(.native-section-heading,.native-lesson-filters,.native-selected-heading){flex-wrap:wrap!important;gap:8px!important}
+#teacher-app #native-student-detail .native-lesson-filters select{min-width:0!important;max-width:100%!important;flex:1 1 120px!important}
+#teacher-app #native-student-detail .native-history-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0!important;width:100%!important;gap:6px!important}
+#teacher-app #native-student-detail .native-history-row>*{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+#teacher-app #native-student-detail .native-student-identity h2{overflow-wrap:anywhere}
+}
+</style>
+<body>
+<div id="teacher-app"><div class="native-layout">
+<aside class="native-sidebar">
+<button type="button" class="native-sidebar-toggle" aria-label="Свернуть или развернуть меню" onclick="this.parentElement.parentElement.classList.toggle('sidebar-collapsed')">☰</button>
+<a href="#native-student-detail" class="native-nav-text">Карточка ученика</a>
+</aside>
+<main id="teacher-main">
+<section id="tab-students">
+<div class="native-page-heading"><div><h1>Ученики</h1><p>Тестовые данные · #143 · 30c3b59</p></div><button type="button" class="native-add-button" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">Сменить тему</button></div>
+<section class="app-card" style="padding:14px;margin-bottom:12px">
+<strong>Проверка домашки · тестовый режим</strong>
+<p style="margin:6px 0">Откройте первую работу и примите её. Вторую верните на исправление. Затем здесь можно имитировать повторную сдачу. Данные остаются в этой вкладке.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button class="native-add-button" id="repeat143" disabled>Имитировать пересдачу</button>
+<button class="pp-student-return" id="reset143">Сбросить тест</button></div></section>
+<div class="native-students-grid">
+<div class="app-card native-students-panel">
+<div class="native-student-list-tabs">
+<button id="native-tab-individual" onclick="switchNativeListTab('students')">Students</button>
+<button id="native-tab-groups" onclick="switchNativeListTab('groups')">Groups</button>
+</div>
+<div class="flex"><div class="student-sort-wrap"><h2>Students</h2><p>Выберите ученика. Все данные тестовые.</p></div></div>
+<div id="students-list"></div>
+<div class="native-groups-panel hidden"><div id="groups-list"></div></div>
+</div>
+<div id="native-student-detail" class="app-card native-student-detail"></div>
+</div>
+</section>
+</main></div></div>
+
+<script src="legacy/classroom-assets/classroom.js"></script>
+<script src="legacy/js/i18n.js"></script>
+<script src="legacy/js/payment-creation.js"></script>
+<script src="legacy/js/students.js?v=143"></script>
+<script src="legacy/js/native-live-notes.js"></script>
+<script>
+const groups=[{id:'sample-group',name:'Английский B1'}], lessonMembers=[];
+const lessons=[
+ {id:'older',student_id:'1',date:'2026-12-19',time:'10:00',status:'conducted',price:40},
+ {id:'last',student_id:'1',date:'2026-12-21',time:'11:00',status:'conducted',price:40},
+ {id:'future',student_id:'1',date:'2026-12-28',time:'11:00',status:'scheduled',price:40}
+];
+const charge=new Set(['conducted']);
+const displayTime=t=>t,historyMaterialTitle=t=>t,historyDateLabel=d=>d;
+const statusClass={conducted:"bg-emerald-50",scheduled:"bg-slate-50"},statusLabels={conducted:"Completed",scheduled:"Scheduled"};
+const getTeacherTimezone=()=>"UTC",dateTimePartsInTimezone=date=>({date:date.toISOString().slice(0,10),time:date.toISOString().slice(11,16)});
+const lessonEndTimestamp=l=>Date.parse(l.date+'T'+l.time+':00Z');
+const headers={}, calls=[];
+window.previewHomeworkCalls=calls;
+const plan={schemaVersion:1,title:'Reading',cefr:'A1',age:'',duration:5,framework:'PPP',vocabulary:'',grammar:'',outcomes:'',objectives:[],
+ stages:[{id:'hw',name:'Homework',homework:true,purpose:'',minutes:5,notes:'',reflection:false}],
+ blocks:[{id:'exercise',stage:'hw',title:'Reading',type:'gaps',choiceMode:'typed',instructions:'Вставьте слово books.',content:'In the evening I read __.',items:[{prompt:'books',expected:'books'}],objectives:[],role:'practice',scope:'homework',minutes:5}]};
+const key='pp143-review-v1';
+const homeworkRows=JSON.parse(sessionStorage.getItem(key)||'null')||['1. Принять работу','2. Вернуть на исправление'].map((title,i)=>({
+ id:'demo-'+i,title,status:'submitted',assigned_at:'2026-12-22',first_in_progress_at:'2026-12-22T10:00:00Z',submitted_at:'2026-12-22T10:12:00Z',
+ material_snapshot:plan,answers:{'exercise:answers':{0:i?'book':'books'}},teacher_feedback:''}));
+const repeat=document.getElementById('repeat143');
+function persist(){
+ sessionStorage.setItem(key,JSON.stringify(homeworkRows));
+ repeat.disabled=!homeworkRows.some(row=>row.status==='returned');
+}
+persist();
+repeat.onclick=()=>{
+ const row=homeworkRows.find(r=>r.status==='returned');
+ if(!row)return;
+ row.status='submitted';
+ row.submitted_at=new Date(Date.parse(row.submitted_at)+33*60000).toISOString();
+ row.answers['exercise:answers'][0]='books';
+ persist();renderNativeHomework('1');
+};
+document.getElementById('reset143').onclick=()=>{sessionStorage.removeItem(key);location.reload()};
+const previewPaymentCalls=[], previewPaymentIds=new Map();
+window.previewPaymentCalls=previewPaymentCalls;
+async function db(path,opts){
+ if(path==='/rpc/review_homework'){
+  const action=JSON.parse(opts.body);
+  const row=homeworkRows.find(r=>r.id===action.p_assignment_id);
+  if(!row||!(row.status==='submitted'||(row.status==='reviewed'&&action.p_return)))throw Error('Обновите страницу');
+  row.status=action.p_return?'returned':'reviewed';
+  row.teacher_feedback=action.p_feedback;
+  persist();return true;
+ }
+ if(path.startsWith('/homework_assignments?')&&path.includes('&id=')){
+  const id=new URLSearchParams(path.split('?')[1]).get('id');
+  return homeworkRows.filter(r=>'eq.'+r.id===id);
+ }
+ if(path==='/rpc/create_payment_once'){
+  const op=JSON.parse(opts.body);
+  if(!previewPaymentIds.has(op.p_operation_id)){
+   previewPaymentCalls.push(op);
+   payments.push({student_id:op.p_student_id,date:op.p_date,amount:op.p_amount});
+   previewPaymentIds.set(op.p_operation_id,{id:'demo-payment-'+payments.length,student_id:op.p_student_id});
+  }
+  return previewPaymentIds.get(op.p_operation_id);
+ }
+ if(path.startsWith('/homework_assignments?')&&!path.includes('&id=')){
+  const studentId=new URLSearchParams(path.split('?')[1]).get('student_id');
+  calls.push(studentId);
+  return studentId==='eq.1'?homeworkRows:[];
+ }
+ throw Error('This preview does not contact the server');
+}
+const supabaseClient={
+ auth:{getUser:async()=>({data:{user:{id:'demo-teacher'}}}),getSession:async()=>({data:{session:{user:{id:'demo-teacher'},access_token:'preview-only'}}})},
+ functions:{invoke:async()=>({})},
+ from(table){
+  let ids=[];
+  const q={select(){return q},eq(){return q},order(){return q},in(_key,values){ids=values;return q;},then(resolve){
+   const data=table==='teaching_lesson_plans'?[{id:'plan',body:plan}]:
+    table==='calendar_live_notes'?ids.filter(id=>['last','older'].includes(id)).map(id=>({lesson_id:id,plain:'Sample lesson notes',title:id==='last'?'Latest notes':'Earlier notes'})):[];
+   resolve({data});
+  }};
+  return q;
+ }
+};
+let previewLocked=false;
+Object.defineProperty(navigator,'locks',{configurable:true,value:{async request(_name,_opts,fn){if(previewLocked)return fn(null);previewLocked=true;try{return await fn({});}finally{previewLocked=false;}}}});
+async function loadData(){}
+function showError(error){demoDialog('Preview error',error.message);}
+function demoDialog(title,text){const d=document.createElement('dialog');d.className='app-card';const h=document.createElement('h2');h.textContent=title;const status=document.createElement('p');status.textContent=text;const close=document.createElement('button');close.type='button';close.textContent='Close';close.onclick=()=>d.close();d.append(h,status,close);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal()}
+function openLessonFeedback(lessonId,studentId){demoDialog('Lesson report',lessons.find(x=>x.id===lessonId&&x.student_id===studentId)?.date||'');}
+
+const students=Array.from({length:1},(_,i)=>({id:String(i+1),name:i===7?'Student 8 with a particularly long display name':'Анна',price:40,group_id:i%2===0?'sample-group':null}));
+const payments=[{student_id:'1',date:'2026-12-19',amount:40}];
+const esc=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]),money=v=>v+' BYN',localISO=d=>d.toISOString().slice(0,10),homeworkText=en=>en;
+if(new URLSearchParams(location.search).has('hidden'))document.getElementById('tab-students').classList.add('hidden');
+window.openPreviewStudents=()=>{document.getElementById('tab-students').classList.remove('hidden');loadVisibleNativeStudentHomework()};
+window.setLanguage(new URLSearchParams(location.search).get('lang')||'ru');
+
+</script>
+</body></html>
