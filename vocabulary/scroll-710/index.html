@@ -14,10 +14,12 @@
 <link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/intro-docs.css?v=04543037bebd973b">
 <link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/intro-card.css?v=1738085d2d35b1e8">
 <link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/teacher-intro.css?v=197e277f34b3b470">
-<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/classroom-assets/classroom.css?v=f9b7ba4490e88070">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/classroom-assets/classroom.css?v=e899f9b1a7630fe0">
 <style>body{background:#181429;color:#f4efff;padding:24px;font-family:system-ui}main{max-width:620px;margin:12vh auto}main button{background:#6547a7;color:white;padding:10px 24px;border:0;border-radius:12px;cursor:pointer}</style>
-<main><h1>Проверка прокрутки словаря</h1><p>Тестовая страница без авторизации. Здесь 139 примеров. Изменения не сохраняются.</p><button id="open">Открыть словарь</button></main>
-<script src='/profiprofit-staging/vocabulary/legacy/classroom-assets/classroom.p0-20261214.js?v=d7562d984be252ac'></script>
+<main><h1>Проверка прокрутки словаря</h1><p>Тестовая страница без авторизации. Здесь 139 примеров. Изменения не сохраняются.</p><button id="open">Словарь в кабинете</button>
+<button id="homework">В домашнем задании</button>
+<button id="lesson">На уроке</button></main>
+<script src='/profiprofit-staging/vocabulary/legacy/classroom-assets/classroom.p0-20261214.js?v=de345912ef85a70b'></script>
 <script>
 const words=[];
 const metadata={};
@@ -42,14 +44,17 @@ const client={supabaseUrl:'https://ffwhgvhdrsbyqcxtwris.supabase.co',async rpc(n
  if(!['get_secure_student_vocabulary_v2','get_secure_student_vocabulary_groups'].includes(name))return {error:{message:'Демонстрация без сохранения'}};
  return {data:{revision:1,words,metadata,meaningGroups:{}}};
 }};
-function openVocabulary(){
+function openVocabulary(mode){
+ const side=mode==='homework'||mode==='lesson';
+
  const dialog=document.createElement('dialog'),host=document.createElement('div');
+ if(side)dialog.dataset.vocabularyWorkspace='true';
  dialog.id='pp-vocabulary-dialog';dialog.className='app-card';dialog.append(host);document.body.append(dialog);
  const release=window.mountProfiProfitVocabulary(host,'synthetic',client,()=>dialog.close());
  dialog.onclose=()=>{release();dialog.remove();};
  dialog.showModal();
 }
-document.getElementById('open').onclick=openVocabulary;
-openVocabulary();
+for(const id of ['open','homework','lesson'])document.getElementById(id).onclick=()=>openVocabulary(id);
+openVocabulary(new URLSearchParams(location.search).get('mode'));
 </script>
 </html>
