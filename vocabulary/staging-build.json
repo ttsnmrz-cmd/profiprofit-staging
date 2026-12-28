@@ -1,12 +1,12 @@
 {
   "sourceRepository": "ttsnmrz-cmd/tutor-finance",
-  "sourceSha": "da8b2e0ade18b3a329769c5d3cc9a98c765a531b",
+  "sourceSha": "1ae2b2aa265235f935c848fa42026d0422e51b43",
   "supabaseProject": "ffwhgvhdrsbyqcxtwris",
   "videoEnabled": true,
   "vocabularyV2": true,
   "stagingRoutePrefix": "/profiprofit-staging/vocabulary",
   "pullRequests": {
-    "710": "e4095dc7612f018a11b7b64d2630557fe9c88bfa",
+    "710": "b4be8866256e99afccf48efd0a7a073db3bf8c3c",
     "711": "62ddd1fa70b5855d4a5508440a0a726505ff3a89"
   }
 }
