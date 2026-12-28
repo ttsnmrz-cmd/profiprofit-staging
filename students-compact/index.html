@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProfiProfit · Students · Demo</title>
+<link rel="stylesheet" href="legacy/css/style.css">
+<link rel="stylesheet" href="legacy/css/classroom-redesign.css?v=compact">
+<link rel="stylesheet" href="legacy/css/design-system.css?v=143">
+<style>
+*{box-sizing:border-box}body{margin:0}.hidden{display:none!important}.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.flex-1{flex:1}.min-w-0{min-width:0}.mb-2{margin-bottom:8px}.font-semibold{font-weight:600}.font-bold{font-weight:700}
+button{color:inherit;background:transparent;border:0;cursor:pointer}h1,h2,h3,p{margin:0}.native-student-detail{padding:16px}
+@media(max-width:768px){
+#teacher-app .native-layout,#teacher-app .native-layout.sidebar-collapsed{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+#teacher-app .native-layout>.native-sidebar{display:none!important}
+#teacher-app #tab-students,#teacher-app #tab-students .native-students-grid,#teacher-app #native-student-detail,#teacher-app #tab-students .native-students-panel{min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#teacher-app #tab-students .native-students-grid{grid-template-columns:minmax(0,1fr)!important}
+#teacher-app #native-student-detail{padding:14px!important}
+#teacher-app #native-student-detail .native-detail-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;width:100%!important;min-width:0!important}
+#teacher-app #native-student-detail .native-detail-tabs button{min-width:0!important;width:100%!important;padding:10px 4px!important;white-space:normal!important;font-size:13px!important;overflow-wrap:anywhere}
+#teacher-app #native-student-detail .native-student-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#teacher-app #native-student-detail .native-student-stats>div{min-width:0!important;padding:10px!important}
+#teacher-app #native-student-detail .native-student-stats strong{font-size:clamp(14px,4vw,18px)!important;overflow-wrap:anywhere;white-space:normal!important}
+#teacher-app #native-student-detail :is(.native-detail-body,.native-history-scroll,.native-overview-section,.native-student-identity){min-width:0!important;max-width:100%!important}
+#teacher-app #native-student-detail :is(.native-section-heading,.native-lesson-filters,.native-selected-heading){flex-wrap:wrap!important;gap:8px!important}
+#teacher-app #native-student-detail .native-lesson-filters select{min-width:0!important;max-width:100%!important;flex:1 1 120px!important}
+#teacher-app #native-student-detail .native-history-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0!important;width:100%!important;gap:6px!important}
+#teacher-app #native-student-detail .native-history-row>*{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+#teacher-app #native-student-detail .native-student-identity h2{overflow-wrap:anywhere}
+}
+.relative{position:relative}.absolute{position:absolute}.block{display:block}.w-full{width:100%}.text-left{text-align:left}.p-2{padding:8px}.z-30{z-index:30}.bg-white{background:var(--card-bg)}.w-56{width:224px}.w-8{width:32px}.h-8{height:32px}.justify-center{justify-content:center}#student-sort-menu button{padding:6px}#teacher-header{padding:12px;gap:8px;flex-wrap:wrap;margin-bottom:12px}#teacher-header strong{font-size:23px}#teacher-header select{color:inherit;background:var(--card-bg)}#teacher-app{padding:12px}button{font:inherit}
+</style>
+<body>
+<div id="teacher-app"><header id="teacher-header" class="app-card flex items-center justify-between"><strong>ProfiProfit</strong><div class="flex items-center" style="gap:10px"><small>DEMO</small><select aria-label="Language" onchange="setLanguage(this.value)"><option>ru</option><option>en</option><option>pl</option></select><button onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'" aria-label="Theme">☀ / ☾</button></div></header><div class="native-layout sidebar-collapsed">
+<aside class="native-sidebar">
+<button type="button" class="native-sidebar-toggle" aria-label="Свернуть или развернуть меню" onclick="this.parentElement.parentElement.classList.toggle('sidebar-collapsed')">☰</button>
+<a href="#native-student-detail" class="native-nav-text">Карточка ученика</a>
+</aside>
+<main id="teacher-main">
+<section id="tab-students"><h1 class="student-sr" data-student-message="navigation.students">Ученики</h1><div class="native-students-grid"><div class="app-card native-students-panel rounded-3xl p-5">
+<div class="student-list-tools"><div class="native-student-list-tabs"><button type="button" id="native-tab-individual" class="is-active" onclick="switchNativeListTab('students')"><span data-student-message="navigation.students">Ученики</span></button><button type="button" id="native-tab-groups" onclick="switchNativeListTab('groups')"><span data-student-message="students.groups">Группы</span></button></div><div class="student-sort-wrap relative"><button onclick="event.stopPropagation();toggleStudentSort()" title="Настройка списка" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-500 hover:bg-purple-50 hover:text-purple-700 flex items-center justify-center" aria-label="Настройка списка" data-student-label="students.listSettings">⚙</button><div id="student-sort-menu" class="hidden absolute mt-2 z-30 bg-white border rounded-2xl shadow-xl p-2 w-56"><div class="text-xs text-slate-400 px-3 py-2"><span data-student-message="students.sort">Сортировать</span></div><button onclick="setStudentSort('new')" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100"><span data-student-message="students.newest">Сначала новые</span></button><button onclick="setStudentSort('old')" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100"><span data-student-message="students.oldest">Сначала старые</span></button><button onclick="setStudentSort('name_asc')" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100"><span data-student-message="students.nameAsc">А-Я (A-Z)</span></button><button onclick="setStudentSort('name_desc')" class="block w-full text-left px-3 py-2 rounded-xl hover:bg-slate-100"><span data-student-message="students.nameDesc">Я-А (Z-A)</span></button></div></div><button type="button" class="native-add-button student-create" onclick="openAdd()" aria-label="Add" title="Add">+</button></div>
+<div id="students-list"></div><div class="native-groups-panel hidden"><div id="groups-list" class="space-y-2"></div></div></div><div id="native-student-detail" class="app-card native-student-detail rounded-3xl p-5"><div class="native-student-empty">Выберите ученика из списка, чтобы посмотреть занятия, оплаты и заметки</div></div></div>
+</section>
+</main></div></div>
+
+<script src="legacy/js/i18n.js?v=compact"></script>
+<script src="legacy/js/payment-creation.js"></script>
+<script src="legacy/js/students.js?v=compact"></script>
+<script src="legacy/js/native-live-notes.js"></script>
+<script>
+const groups=[{id:'sample-group',name:'Английский B1'}], lessonMembers=[];
+const lessons=[
+ {id:'older',student_id:'1',date:'2026-12-19',time:'10:00',status:'conducted',price:40},
+ {id:'last',student_id:'1',date:'2026-12-21',time:'11:00',status:'conducted',price:40},
+ {id:'future',student_id:'1',date:'2026-12-28',time:'11:00',status:'scheduled',price:40}
+];
+for(let i=0;i<29;i++)lessons.push({id:'day'+i,student_id:'1',date:new Date(Date.UTC(2026,11,18-i*2)).toISOString().slice(0,10),time:'15:00',status:'conducted',price:40,comment:['Holiday plans','A day off','At the airport','Weekend helpers'][i%4]});
+const charge=new Set(['conducted']);
+const displayTime=t=>t,historyMaterialTitle=t=>t,historyDateLabel=d=>d;
+const statusClass={conducted:"bg-emerald-50",scheduled:"bg-slate-50"},statusLabels={conducted:"Completed",scheduled:"Scheduled"};
+const getTeacherTimezone=()=>"UTC",dateTimePartsInTimezone=date=>({date:date.toISOString().slice(0,10),time:date.toISOString().slice(11,16)});
+const lessonEndTimestamp=l=>Date.parse(l.date+'T'+l.time+':00Z');
+const headers={}, calls=[];
+window.previewHomeworkCalls=calls;
+const plan={stages:[{id:'hw',name:'Homework',homework:true}],blocks:[{id:'sample',stage:'hw',title:'Review these phrases',type:'text'}],title:'Speaking practice'};
+const homeworkRows=[{"id": "demo-hw-1", "title": "Present Perfect", "status": "assigned", "assigned_at": "2026-12-22", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-2", "title": "Путешествия — диалог на стойке регистрации и обсуждение условий бронирования номера в гостинице", "status": "in_progress", "assigned_at": "2026-12-21", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-3", "title": "Словарь к уроку 7", "status": "submitted", "assigned_at": "2026-12-20", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-4", "title": "Аудирование и пересказ", "status": "returned", "assigned_at": "2026-12-19", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}, {"id": "demo-hw-5", "title": "Past Simple", "status": "reviewed", "assigned_at": "2025-12-18", "material_plan_id": "plan", "section_id": "hw", "material_snapshot": null, "instructions": ""}].map(r=>({...r,material_snapshot:plan}));
+const first_in_progress_at='2026-12-22T23:55:00Z';
+Object.assign(homeworkRows[1],{first_in_progress_at});
+Object.assign(homeworkRows[2],{first_in_progress_at,submitted_at:new URLSearchParams(location.search).get('repeat')==='1'?'2026-12-23T00:40:00Z':'2026-12-23T00:07:00Z'});
+Object.assign(homeworkRows[3],{first_in_progress_at,submitted_at:'2026-12-23T11:07:00Z'});
+Object.assign(homeworkRows[4],{first_in_progress_at,submitted_at:'2026-12-25T00:07:00Z'});
+for(const [title,start,end] of [
+ ['Krótka odpowiedź',first_in_progress_at,'2026-12-22T23:55:10Z'],
+ ['Direct submission',null,first_in_progress_at],
+ ['Legacy',null,null],
+ ['Invalid order',first_in_progress_at,'2026-12-22T22:00:00Z']
+])homeworkRows.push({...homeworkRows[2],title,id:'demo-hw-'+(homeworkRows.length+1),first_in_progress_at:start,submitted_at:end});
+
+const previewPaymentCalls=[], previewPaymentIds=new Map();
+window.previewPaymentCalls=previewPaymentCalls;
+async function db(path,opts){
+ if(path==='/rpc/create_payment_once'){
+  const op=JSON.parse(opts.body);
+  if(!previewPaymentIds.has(op.p_operation_id)){
+   previewPaymentCalls.push(op);
+   payments.push({student_id:op.p_student_id,date:op.p_date,amount:op.p_amount});
+   previewPaymentIds.set(op.p_operation_id,{id:'demo-payment-'+payments.length,student_id:op.p_student_id});
+  }
+  return previewPaymentIds.get(op.p_operation_id);
+ }
+ if(path.startsWith('/homework_assignments?')&&!path.includes('&id=')){
+  const studentId=new URLSearchParams(path.split('?')[1]).get('student_id');
+  calls.push(studentId);
+  return studentId==='eq.1'?homeworkRows:[];
+ }
+ throw Error('This preview does not contact the server');
+}
+const supabaseClient={
+ auth:{getUser:async()=>({data:{user:{id:'demo-teacher'}}}),getSession:async()=>({data:{session:{user:{id:'demo-teacher'},access_token:'preview-only'}}})},
+ functions:{invoke:async()=>({})},
+ from(table){
+  let ids=[];
+  const q={select(){return q},eq(){return q},order(){return q},in(_key,values){ids=values;return q;},then(resolve){
+   const data=table==='teaching_lesson_plans'?[{id:'plan',body:plan}]:
+    table==='calendar_live_notes'?ids.filter(id=>['last','older'].includes(id)).map(id=>({lesson_id:id,plain:'Sample lesson notes',title:id==='last'?'Latest notes':'Earlier notes'})):[];
+   resolve({data});
+  }};
+  return q;
+ }
+};
+let previewLocked=false;
+Object.defineProperty(navigator,'locks',{configurable:true,value:{async request(_name,_opts,fn){if(previewLocked)return fn(null);previewLocked=true;try{return await fn({});}finally{previewLocked=false;}}}});
+async function loadData(){}
+function showError(error){demoDialog('Preview error',error.message);}
+function demoDialog(title,text){const d=document.createElement('dialog');d.className='app-card';const h=document.createElement('h2');h.textContent=title;const status=document.createElement('p');status.textContent=text;const close=document.createElement('button');close.type='button';close.textContent='Close';close.onclick=()=>d.close();d.append(h,status,close);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal()}
+function openLessonFeedback(lessonId,studentId){demoDialog('Lesson report',lessons.find(x=>x.id===lessonId&&x.student_id===studentId)?.date||'');}
+
+const students=['Tim','Lena','Nadia','Alexandra-Maria Nowak Kowalska'].map((name,i)=>({id:String(i+1),name,price:40,group_id:i===1?'sample-group':null}));
+nativeSelectedStudentId='1';
+window.mountProfiProfitDiagnosticProgress=target=>{target.textContent='Demo · A1';};
+openAdd=()=>demoDialog('Demo','＋');
+copyStudentLink=()=>demoDialog('Demo','Student link');
+openCalendarLessonSummary=id=>demoDialog('Demo',lessons.find(l=>l.id===id)?.date);
+const payments=[{student_id:'1',date:'2026-12-19',amount:1540}];
+const esc=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]),money=v=>v+' BYN',localISO=d=>d.toISOString().slice(0,10),homeworkText=en=>en;
+openNativeHomeworkReview=(studentId,homeworkId)=>demoDialog('Homework review',(homeworkRows.find(r=>r.id===homeworkId)?.title||'')+' · '+studentId);
+if(new URLSearchParams(location.search).has('hidden'))document.getElementById('tab-students').classList.add('hidden');
+window.openPreviewStudents=()=>{document.getElementById('tab-students').classList.remove('hidden');loadVisibleNativeStudentHomework()};
+const initialTab=new URLSearchParams(location.search).get('tab')||'lessons';
+if(['payments','lessons','homework'].includes(initialTab))nativeStudentDetailTab=initialTab;
+window.setLanguage(new URLSearchParams(location.search).get('lang')||'ru');
+document.querySelector('#teacher-header select').value=document.documentElement.lang;
+
+</script>
+</body></html>
