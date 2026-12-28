@@ -1,5 +1,8 @@
 {
   "sourceRepository": "ttsnmrz-cmd/tutor-finance",
-  "sourceSha": "47cedcfb9dd37e0ef006d523a5234d21202ffac1",
-  "supabaseProject": "ffwhgvhdrsbyqcxtwris"
+  "sourceSha": "385d95d3b3247fc1bc5276806323178281492c8d",
+  "supabaseProject": "ffwhgvhdrsbyqcxtwris",
+  "videoEnabled": true,
+  "vocabularyV2": true,
+  "stagingRoutePrefix": "/profiprofit-staging/vocabulary"
 }

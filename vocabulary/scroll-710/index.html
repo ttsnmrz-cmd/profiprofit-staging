@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'">
+<title>ProfiProfit · Проверка прокрутки словаря · #710</title>
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/style.p0-20261214.css?v=cf6562bf6dad592c">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/classroom-redesign.css?v=e99b61808cd6e580">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/design-system.css?v=c87c5e9d7d8d2ecb">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/landing-approved.p0-20261214.css?v=3fe8de6c18576c81">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/intro-rich.css?v=822de436b7949271">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/intro-docs.css?v=04543037bebd973b">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/intro-card.css?v=1738085d2d35b1e8">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/css/teacher-intro.css?v=197e277f34b3b470">
+<link rel="stylesheet" href="/profiprofit-staging/vocabulary/legacy/classroom-assets/classroom.css?v=f9b7ba4490e88070">
+<style>body{background:#181429;color:#f4efff;padding:24px;font-family:system-ui}main{max-width:620px;margin:12vh auto}main button{background:#6547a7;color:white;padding:10px 24px;border:0;border-radius:12px;cursor:pointer}</style>
+<main><h1>Проверка прокрутки словаря</h1><p>Тестовая страница без авторизации. Здесь 139 примеров. Изменения не сохраняются.</p><button id="open">Открыть словарь</button></main>
+<script src='/profiprofit-staging/vocabulary/legacy/classroom-assets/classroom.p0-20261214.js?v=d7562d984be252ac'></script>
+<script>
+const words=[];
+const metadata={};
+const sets=[
+ ['Work',['interview','position','candidate','experience','application'],['собеседование','должность','кандидат','опыт','заявление']],
+ ['Travel',['airport','flight','ticket','luggage','hotel'],['аэропорт','рейс','билет','багаж','отель']],
+ ['People',['friend','colleague','teacher','neighbour'],['друг','коллега','преподаватель','сосед']],
+ [null,['chair','table','cup','bag','box','hat','car','book','pen','door'],['стул','стол','чашка','сумка','коробка','шляпа','машина','книга','ручка','дверь']]
+];
+for(const [title,terms,translations] of sets){
+ const modifiers=title?['']:['black','white','red','green','blue','yellow','purple','grey','pink','brown','orange','golden','silver'];
+ const prefixes=['чёрн','бел','красн','зелён','син','жёлт','фиолетов','сер','розов','коричнев','оранжев','золотист','серебрист'];
+ for(const [j,prefix] of modifiers.entries())for(const [i,term] of terms.entries()){
+  if(words.length>=138)break;
+  const word=(prefix+' '+term).trim();
+  words.push({word,ipa:'',translation:title?translations[i]:prefixes[j]+(i<2?(j===4?'ий':'ый'):(j===4?'яя':'ая'))+' '+translations[i]});
+  metadata[word]={addedAt:null,sources:title?[{id:'lesson:'+title,title}]:[]};
+ }
+}
+words.push({word:'finish line',ipa:'',translation:'финишная черта'});
+const client={supabaseUrl:'https://ffwhgvhdrsbyqcxtwris.supabase.co',async rpc(name){
+ if(!['get_secure_student_vocabulary_v2','get_secure_student_vocabulary_groups'].includes(name))return {error:{message:'Демонстрация без сохранения'}};
+ return {data:{revision:1,words,metadata,meaningGroups:{}}};
+}};
+function openVocabulary(){
+ const dialog=document.createElement('dialog'),host=document.createElement('div');
+ dialog.id='pp-vocabulary-dialog';dialog.className='app-card';dialog.append(host);document.body.append(dialog);
+ const release=window.mountProfiProfitVocabulary(host,'synthetic',client,()=>dialog.close());
+ dialog.onclose=()=>{release();dialog.remove();};
+ dialog.showModal();
+}
+document.getElementById('open').onclick=openVocabulary;
+openVocabulary();
+</script>
+</html>
