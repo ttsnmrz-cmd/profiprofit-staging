@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Домашние задания · #143</title>
 <link rel="stylesheet" href="legacy/css/style.css">
-<link rel="stylesheet" href="legacy/css/classroom-redesign.css?v=143pay">
+<link rel="stylesheet" href="legacy/css/classroom-redesign.css?v=143rows">
 <link rel="stylesheet" href="legacy/css/design-system.css?v=143">
 <style>
 *{box-sizing:border-box}body{margin:0}.hidden{display:none!important}.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
@@ -38,7 +38,7 @@ button{color:inherit;background:transparent;border:0;cursor:pointer}h1,h2,h3,p{m
 </aside>
 <main id="teacher-main">
 <section id="tab-students">
-<div class="native-page-heading"><div><h1>Ученики</h1><p>Тестовые данные · #143 · f0ddd64</p></div><button type="button" class="native-add-button" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">Сменить тему</button></div>
+<div class="native-page-heading"><div><h1>Ученики</h1><p>Тестовые данные · #143 · a1ec62d</p></div><button type="button" class="native-add-button" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">Сменить тему</button></div>
 <div class="native-students-grid">
 <div class="app-card native-students-panel">
 <div class="native-student-list-tabs">
@@ -131,7 +131,8 @@ const esc=v=>String(v??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&a
 openNativeHomeworkReview=(studentId,homeworkId)=>demoDialog('Homework review',(homeworkRows.find(r=>r.id===homeworkId)?.title||'')+' · '+studentId);
 if(new URLSearchParams(location.search).has('hidden'))document.getElementById('tab-students').classList.add('hidden');
 window.openPreviewStudents=()=>{document.getElementById('tab-students').classList.remove('hidden');loadVisibleNativeStudentHomework()};
-if(new URLSearchParams(location.search).get('tab')==='payments')nativeStudentDetailTab='payments';
+const initialTab=new URLSearchParams(location.search).get('tab');
+if(['payments','lessons','homework'].includes(initialTab))nativeStudentDetailTab=initialTab;
 window.setLanguage(new URLSearchParams(location.search).get('lang')||'ru');
 
 </script>
