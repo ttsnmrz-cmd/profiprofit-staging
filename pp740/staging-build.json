@@ -6,5 +6,6 @@
   "vocabularyV2": false,
   "stagingRoutePrefix": "/profiprofit-staging/pp740",
   "shellSha": "fe256fd895a19621f95c1dcb3d4b548c705b3a4d",
-  "boardSourceSha": "cdcc16b68b36438b6e524748ada170abf1d70c30"
+  "boardSourceSha": "cdcc16b68b36438b6e524748ada170abf1d70c30",
+  "menuSourceSha": "9a9d8709108b43fdb1489b4fe422a3501b19b15f"
 }
