@@ -2,7 +2,9 @@ const params = new URLSearchParams(location.search);
 const lang = ['ru','en','pl'].includes(params.get('lang')) ? params.get('lang') : 'ru';
 const account = 'onboarding-stage-v1';
 const read = async (name) => {
- const response = await fetch(new URL(name,import.meta.url));
+ const asset=new URL(name,import.meta.url);
+ asset.searchParams.set('v',document.querySelector('meta[name=pp-source-sha]').content.slice(0,8));
+ const response=await fetch(asset);
  if(!response.ok) throw Error('Could not load staging asset '+name);
  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text();
 };
