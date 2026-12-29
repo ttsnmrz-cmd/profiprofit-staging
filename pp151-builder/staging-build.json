@@ -1,0 +1,8 @@
+{
+  "sourceRepository": "ttsnmrz-cmd/tutor-finance",
+  "sourceSha": "943324730cc684f4065d283bbe1cfed0d4444b51",
+  "supabaseProject": "ffwhgvhdrsbyqcxtwris",
+  "videoEnabled": true,
+  "vocabularyV2": false,
+  "stagingRoutePrefix": "/profiprofit-staging/pp151-builder"
+}
