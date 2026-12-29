@@ -2,6 +2,17 @@
   // BEGIN GENERATED SHARED MESSAGES
   const sharedMessages = {
     "en": {
+      "board.color": "Card color",
+      "board.purple": "Lavender",
+      "board.gold": "Gold",
+      "board.blue": "Blue",
+      "board.green": "Mint",
+      "board.rose": "Coral",
+      "board.pattern": "Board background",
+      "board.dots": "Dots",
+      "board.grid": "Grid",
+      "board.ruled": "Lines",
+      "board.plain": "Solid",
       "board.checkOrder": "Check order",
       "board.solution": "Enter one line per card in the correct order. Optional speaker labels: A: and B:. Images follow text.",
       "board.expand": "Full screen",
@@ -1779,6 +1790,17 @@
       "onboarding.continue": "Continue to import"
     },
     "ru": {
+      "board.color": "Цвет карточки",
+      "board.purple": "Лавандовый",
+      "board.gold": "Золотистый",
+      "board.blue": "Голубой",
+      "board.green": "Мятный",
+      "board.rose": "Коралловый",
+      "board.pattern": "Фон доски",
+      "board.dots": "Точки",
+      "board.grid": "Клетка",
+      "board.ruled": "Линейка",
+      "board.plain": "Однотонный",
       "board.checkOrder": "Проверять порядок",
       "board.solution": "Введите реплики в правильном порядке, по одной на строку. Можно обозначить роли A: и B:. Картинки идут после текста.",
       "board.expand": "На весь экран",
@@ -3556,6 +3578,17 @@
       "onboarding.continue": "Перейти к импорту"
     },
     "pl": {
+      "board.color": "Kolor karty",
+      "board.purple": "Lawendowy",
+      "board.gold": "Złoty",
+      "board.blue": "Błękitny",
+      "board.green": "Miętowy",
+      "board.rose": "Koralowy",
+      "board.pattern": "Tło tablicy",
+      "board.dots": "Kropki",
+      "board.grid": "Kratka",
+      "board.ruled": "Linie",
+      "board.plain": "Jednolite",
       "board.checkOrder": "Sprawdź kolejność",
       "board.solution": "Wpisz karty w poprawnej kolejności, po jednej w wierszu. Opcjonalne role A: i B:. Obrazy są po tekście.",
       "board.expand": "Pełny ekran",
