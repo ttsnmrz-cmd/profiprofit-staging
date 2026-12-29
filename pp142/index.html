@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ProfiProfit · Материалы</title>
+<link rel="stylesheet" href="classroom.css">
+<link rel="stylesheet" href="material-tips.css">
+<style>
+@font-face{font-family:"Source Sans 3";src:url(./SourceSans3-Variable.ttf)}
+:root{--pp-ui-font:"Source Sans 3",sans-serif;--pp-ui-radius-card:16px;--pp-ui-radius-panel:24px;--pp-ui-radius-control:12px;--pp-ui-focus:#a98fc5;--card-bg:#fff;--bg-color:#f5f6f8;--accent-soft:#efeaf7;--primary-color:#4e2a84;--text-color:#1f242d;--text-secondary:#6b7280;--border-color:#e0e3e9}
+html[data-theme=dark]{--bg-color:#111018;--card-bg:#1d1a27;--text-color:#f2eef8;--text-secondary:#aaa2b7;--primary-color:#a879d4;--accent-soft:#30283d;--border-color:#3c3549;color-scheme:dark}
+body{margin:0;font:16px/1.45 var(--pp-ui-font);background:var(--bg-color);color:var(--text-color)}
+main{margin:3vh auto;padding:10px;max-width:1100px}
+nav,#settings-plan{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;margin:12px 0;border-radius:20px;background:var(--card-bg)}
+nav strong{font-size:21px;margin-right:auto}nav select,nav button{font:inherit;border:1px solid var(--border-color);border-radius:10px;padding:6px 12px;color:inherit;background:var(--card-bg);cursor:pointer}
+#settings-plan strong{margin-right:auto}#start{background:var(--primary-color);color:white}
+</style></head>
+<body><main><nav><strong>ProfiProfit</strong><select aria-label="Language" id="languages"><option value="ru">Русский</option><option value="en">English</option><option value="pl">Polski</option></select><button id="theme" aria-label="Theme">☀ / ☾</button><button id="start"></button></nav>
+<section id="settings-plan"><strong id="plan"></strong><button type="button" id="show-material-tips" aria-haspopup="dialog"></button></section>
+<div id="library"></div></main>
+<script src="messages.js"></script><script src="material-tips.js"></script><script src="classroom.js"></script>
+<script>
+const lang=new URLSearchParams(location.search).get('lang')||'ru';
+const locale=['ru','en','pl'].includes(lang)?lang:'ru';
+document.documentElement.lang=locale;
+document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')==='dark'?'dark':'light';
+const get=id=>document.getElementById(id);
+get('languages').value=locale;
+get('languages').onchange=e=>{const url=new URL(location);url.searchParams.set('lang',e.target.value);url.searchParams.set('theme',document.documentElement.dataset.theme);location.assign(url)};
+get('theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+window.ppSharedMessage=id=>messages[locale][id];
+get('plan').textContent={ru:'Мой профиль',en:'My profile',pl:'Mój profil'}[locale]+' → '+ppSharedMessage('teacherIntro.plan');
+get('show-material-tips').textContent=ppSharedMessage('teacherIntro.tipsOpen');
+get('start').textContent=ppSharedMessage('materials.importLesson');
+window.currentUser={id:'preview-142'};
+const auth={getUser:async()=>({data:{user:currentUser}}),updateUser:async({data})=>{currentUser.user_metadata=data;return {data:{user:currentUser}}}};
+ppSetupMaterialTips(get('settings-plan'),auth);
+const client={auth,from(){return {select(){return this},eq(){return this},order(){return this},range(){return this},then(resolve){resolve({error:null,data:[]})}}}};
+const previous=localStorage.getItem('profiprofit-language');
+localStorage.setItem('profiprofit-language',locale);
+mountProfiProfitMaterials(get('library'),currentUser.id,client);
+if(previous===null)localStorage.removeItem('profiprofit-language');else localStorage.setItem('profiprofit-language',previous);
+get('start').onclick=()=>document.querySelector('.ml-import-icon')?.click();
+if(location.hash!=='#profile' && !localStorage.getItem('profiprofit:material-tips:preview-142')){
+ const startImport=()=>{
+  const action=document.querySelector('.ml-import-icon');
+  if(action)action.click();else requestAnimationFrame(startImport);
+ };
+ startImport();
+}
+</script></body></html>
