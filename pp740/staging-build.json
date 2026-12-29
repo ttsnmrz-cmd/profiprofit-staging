@@ -1,0 +1,9 @@
+{
+  "sourceRepository": "ttsnmrz-cmd/tutor-finance",
+  "sourceSha": "6c46caee864c743d2229b8cbe40a9a6003363e95",
+  "supabaseProject": "ffwhgvhdrsbyqcxtwris",
+  "videoEnabled": true,
+  "vocabularyV2": false,
+  "stagingRoutePrefix": "/profiprofit-staging/pp740",
+  "shellSha": "fe256fd895a19621f95c1dcb3d4b548c705b3a4d"
+}
