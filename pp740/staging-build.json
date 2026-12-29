@@ -5,5 +5,6 @@
   "videoEnabled": true,
   "vocabularyV2": false,
   "stagingRoutePrefix": "/profiprofit-staging/pp740",
-  "shellSha": "fe256fd895a19621f95c1dcb3d4b548c705b3a4d"
+  "shellSha": "fe256fd895a19621f95c1dcb3d4b548c705b3a4d",
+  "boardSourceSha": "cdcc16b68b36438b6e524748ada170abf1d70c30"
 }
